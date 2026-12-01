@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Farm Animals Review｜農場動物英文複習課</title>
+<style>
+  /* =====================================================================
+     1. WARM EARTH-TONE & LOW-DISTRACTION DESIGN TOKENS
+     ===================================================================== */
+  :root {
+    --bg-cream: #F5F2E9;
+    --card-bg: #FFFDF9;
+    --border-brown: #7C5836;
+    --border-brown-dark: #5A3E24;
+    --primary-green: #3A6B4C;
+    --primary-green-dark: #284D35;
+    --accent-amber: #E59A3C;
+    --accent-amber-dark: #B8741E;
+    --accent-soft: #F3EAD8;
+    --text-dark: #3B2B1C;
+    --text-muted: #6E5844;
+    --success: #2E8B57;
+    --success-bg: #E3F5EA;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 14px 14px 36px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  /* Toggle visibility for Traditional Chinese hints across the entire app */
+  .zh-hint {
+    display: inline;
+  }
+  body.hide-zh .zh-hint {
+    display: none !important;
+  }
+
+  /* =====================================================================
+     2. TOP CONTROL BAR & DUAL PRIMARY MODE TABS
+     ===================================================================== */
+  .top-bar {
+    background: var(--card-bg);
+    border: 4px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 5px 0 var(--border-brown);
+    margin-bottom: 14px;
+  }
+
+  .app-title {
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+  }
+
+  .toggle-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    background: var(--card-bg);
+    border: 3px solid var(--border-brown);
+    border-radius: 14px;
+    padding: 9px 15px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: inherit;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border-brown);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .toggle-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border-brown);
+  }
+
+  .toggle-btn.is-off {
+    background: #EAE4D7;
+    color: #7D7061;
+  }
+
+  /* Dual Primary Mode Tabs */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .mode-btn {
+    padding: 16px 14px;
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    font-weight: 900;
+    font-family: inherit;
+    border-radius: 20px;
+    border: 4px solid var(--border-brown);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--border-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.12s ease;
+    touch-action: manipulation;
+  }
+
+  .mode-btn.active {
+    background: var(--primary-green);
+    color: #FFFFFF;
+    border-color: var(--primary-green-dark);
+    box-shadow: 0 5px 0 var(--primary-green-dark);
+  }
+
+  .mode-btn:active {
+    transform: translateY(3px);
+  }
+
+  /* Main Large Rounded Card Container */
+  .main-panel {
+    background: var(--card-bg);
+    border: 4px solid var(--border-brown);
+    border-radius: 26px;
+    padding: clamp(16px, 2.5vw, 24px);
+    box-shadow: 0 6px 0 var(--border-brown);
+  }
+
+  /* =====================================================================
+     3. MODE 1: SINGLE-FOCUS VOCABULARY REVIEW (VERTICAL STACKED LAYOUT)
+     ===================================================================== */
+  .animal-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .animal-tab {
+    background: var(--accent-soft);
+    border: 3px solid var(--border-brown);
+    border-radius: 18px;
+    padding: 12px 8px;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--border-brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-dark);
+    transition: transform 0.1s, background-color 0.15s;
+    touch-action: manipulation;
+  }
+
+  .animal-tab.active {
+    background: var(--accent-amber);
+    color: #FFFFFF;
+    border-color: var(--accent-amber-dark);
+    box-shadow: 0 4px 0 var(--accent-amber-dark);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .animal-tab:active {
+    transform: translateY(2px);
+  }
+
+  /* Vertical Stacked Layout: Top Flashcard + Bottom Full-Width Tracing */
+  .learn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .flashcard-box {
+    background: #FAF6EE;
+    border: 3px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .flashcard-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .animal-svg-wrap {
+    width: 190px;
+    height: 190px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+  }
+
+  .animal-svg-wrap.bounce {
+    animation: popBounce 0.55s ease;
+  }
+
+  @keyframes popBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.12) rotate(-4deg); }
+    65% { transform: scale(1.08) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .word-info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .word-display {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--primary-green-dark);
+    line-height: 1.1;
+  }
+
+  .word-zh {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .audio-btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .action-pill {
+    flex: 1;
+    min-width: 150px;
+    padding: 13px 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: inherit;
+    border-radius: 16px;
+    border: 3px solid var(--border-brown);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--border-brown);
+    transition: transform 0.08s ease;
+    touch-action: manipulation;
+  }
+
+  .action-pill.primary {
+    background: var(--primary-green);
+    color: #FFFFFF;
+    border-color: var(--primary-green-dark);
+    box-shadow: 0 4px 0 var(--primary-green-dark);
+  }
+
+  .action-pill.amber {
+    background: var(--accent-amber);
+    color: #FFFFFF;
+    border-color: var(--accent-amber-dark);
+    box-shadow: 0 4px 0 var(--accent-amber-dark);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .action-pill:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border-brown);
+  }
+
+  .tpr-box {
+    background: #FFFFFF;
+    border: 3px dashed var(--border-brown);
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    width: 100%;
+    max-width: 720px;
+    color: var(--text-dark);
+  }
+
+  /* Bottom Full-Width Hollow Letter Tracing Whiteboard */
+  .trace-box {
+    background: #FAF6EE;
+    border: 3px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .trace-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text-dark);
+  }
+
+  #traceCanvas {
+    width: 100%;
+    max-width: 760px;
+    height: 240px;
+    background: #FFFFFF;
+    border: 3px solid var(--border-brown);
+    border-radius: 18px;
+    touch-action: none;
+    cursor: crosshair;
+    display: block;
+  }
+
+  .trace-tools {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .color-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid var(--border-brown);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    touch-action: manipulation;
+  }
+
+  .color-dot.active {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--border-brown);
+  }
+
+  /* =====================================================================
+     4. MODE 2: 2x2 GAME LOBBY & FOUR CLASSROOM GAMES
+     ===================================================================== */
+  .lobby-header {
+    text-align: center;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 900;
+    margin-bottom: 18px;
+    color: var(--text-dark);
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .games-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .game-card {
+    background: #FAF6EE;
+    border: 4px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--border-brown);
+    transition: transform 0.1s ease, background-color 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .game-card:hover {
+    background: #F4ECDC;
+  }
+
+  .game-card:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--border-brown);
+  }
+
+  .game-icon {
+    font-size: 3.3rem;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .game-name-en {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--primary-green-dark);
+  }
+
+  .game-name-zh {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Shared Active Game Top Bar */
+  .game-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 3px dashed #D8CBB8;
+  }
+
+  .star-badge {
+    background: #FFF3CD;
+    border: 3px solid var(--accent-amber);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #8A5300;
+  }
+
+  /* Game 1: Listen & Tap */
+  .g1-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .g1-options {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .g1-choice {
+    background: #FFFFFF;
+    border: 4px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--border-brown);
+    transition: transform 0.12s ease, background-color 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .g1-choice:active {
+    transform: translateY(3px);
+  }
+
+  .g1-choice.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    box-shadow: 0 5px 0 var(--success);
+  }
+
+  .g1-choice.wrong {
+    animation: shake 0.35s ease;
+    border-color: #D9534F;
+    background: #FFF2F2;
+  }
+
+  /* Game 2: Feeding Time */
+  .g2-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .g2-animal-box {
+    width: 180px;
+    height: 180px;
+    transition: transform 0.2s ease;
+  }
+
+  .g2-animal-box.chew {
+    animation: popBounce 0.65s ease;
+  }
+
+  .g2-foods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 660px;
+  }
+
+  .food-btn {
+    background: #FFFFFF;
+    border: 4px solid var(--border-brown);
+    border-radius: 20px;
+    padding: 14px 8px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-family: inherit;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--border-brown);
+    transition: transform 0.1s ease, background-color 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .food-btn:active {
+    transform: translateY(3px);
+  }
+
+  .food-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .food-btn.wrong {
+    animation: shake 0.35s ease;
+    border-color: #D9534F;
+  }
+
+  /* Game 3: Puzzle & Speak */
+  .puzzle-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .puzzle-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .puzzle-board {
+    width: 280px;
+    height: 280px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    border: 4px solid var(--border-brown);
+    border-radius: 18px;
+    background: #EFE7D6;
+    overflow: hidden;
+    box-shadow: 0 5px 0 var(--border-brown);
+  }
+
+  .puzzle-slot {
+    border: 2px dashed #B59E84;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    background: #F8F3E8;
+  }
+
+  .puzzle-slot.filled {
+    border: none;
+  }
+
+  .puzzle-tray {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    background: #FAF6EE;
+    padding: 14px;
+    border: 3px dashed var(--border-brown);
+    border-radius: 20px;
+  }
+
+  .puzzle-piece {
+    width: 130px;
+    height: 130px;
+    border: 3px solid var(--border-brown);
+    border-radius: 14px;
+    background: #FFFFFF;
+    cursor: grab;
+    overflow: hidden;
+    box-shadow: 0 4px 0 var(--border-brown);
+    transition: transform 0.12s ease;
+    touch-action: manipulation;
+  }
+
+  .puzzle-piece.selected {
+    outline: 5px solid var(--accent-amber);
+    transform: scale(1.06);
+  }
+
+  .speak-prompt-card {
+    margin-top: 20px;
+    background: #FFF8E6;
+    border: 4px solid var(--accent-amber);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    animation: popIn 0.3s ease;
+  }
+
+  /* =====================================================================
+     5. GAME 4: WORD SEARCH (WORDS TO FIND) - REFERENCE STYLE
+     ===================================================================== */
+  .ws-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 780px) {
+    .ws-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ws-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ws-grid-card {
+    position: relative;
+    width: 100%;
+    max-width: 490px;
+    aspect-ratio: 1 / 1;
+    background: #FFFFFF;
+    border: 4px solid #2B2118;
+    border-radius: 24px;
+    padding: 14px;
+    box-shadow: 5px 6px 0 #2B2118;
+    touch-action: none;
+  }
+
+  .ws-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 3px;
+  }
+
+  .ws-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+    font-weight: 900;
+    color: #261D15;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+    position: relative;
+  }
+
+  .ws-cell.start-selected {
+    background: #FFE699;
+    box-shadow: inset 0 0 0 3px #D98A1C;
+    transform: scale(1.06);
+  }
+
+  .ws-cell.hint-pulse {
+    animation: hintGlow 1.1s ease-in-out 3;
+    background: #FFF0B3;
+    box-shadow: inset 0 0 0 3px #E59A3C;
+  }
+
+  @keyframes hintGlow {
+    0%, 100% { transform: scale(1); background: #FFF0B3; }
+    50% { transform: scale(1.16); background: #FFD24C; }
+  }
+
+  /* Overlay layer for continuous pastel highlight pills */
+  .ws-pill-layer {
+    position: absolute;
+    inset: 14px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .ws-pill {
+    position: absolute;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+
+  .ws-caption {
+    margin-top: 10px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Right Panel: WORDS TO FIND */
+  .ws-right-card {
+    background: #FFFFFF;
+    border: 4px solid #2B2118;
+    border-radius: 24px;
+    padding: 16px 18px;
+    box-shadow: 5px 6px 0 #2B2118;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ws-right-header {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #261D15;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #2B2118;
+  }
+
+  .ws-word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    my-auto: 0;
+  }
+
+  .ws-word-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 3px solid #2B2118;
+    border-radius: 16px;
+    background: #FFFDF9;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #261D15;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.25s ease;
+    touch-action: manipulation;
+  }
+
+  .ws-word-pill:active {
+    transform: scale(0.98);
+  }
+
+  .ws-word-pill.found {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .ws-word-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ws-status-check {
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+
+  .ws-controls-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ws-controls-row .toggle-btn {
+    flex: 1;
+    min-width: 115px;
+    text-align: center;
+    font-size: 0.96rem;
+    padding: 9px 10px;
+  }
+
+  .ws-footer-stats {
+    border-top: 3px solid #2B2118;
+    padding-top: 10px;
+  }
+
+  .ws-stats-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #261D15;
+    margin-bottom: 8px;
+  }
+
+  .ws-progress-track {
+    width: 100%;
+    height: 14px;
+    background: #EDE7DA;
+    border: 2.5px solid #2B2118;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .ws-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #52B788;
+    transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* =====================================================================
+     6. GAME 5: REAL PHOTO SORTING (真實圖片分類)
+     ===================================================================== */
+  .sort-buckets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .sort-buckets {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sort-bucket {
+    background: #FAF6EE;
+    border: 4px dashed var(--border-brown);
+    border-radius: 22px;
+    padding: 14px 12px;
+    min-height: 195px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    touch-action: manipulation;
+  }
+
+  .sort-bucket.drag-over {
+    background: #FFF3D1;
+    border-style: solid;
+    border-color: var(--accent-amber-dark);
+    transform: scale(1.02);
+  }
+
+  .sort-bucket.ready-target {
+    border-style: solid;
+    border-color: var(--accent-amber);
+    background: #FFF9EB;
+  }
+
+  .sort-bucket.bucket-flash {
+    background: var(--success-bg);
+    border-style: solid;
+    border-color: var(--success);
+  }
+
+  .sort-bucket-header {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .sort-bucket-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 105px;
+    margin-top: 10px;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 2.5px solid #DFD3C0;
+    border-radius: 16px;
+  }
+
+  .sorted-thumb {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid var(--success);
+    box-shadow: 0 3px 0 rgba(46, 139, 87, 0.35);
+    animation: popIn 0.28s ease;
+  }
+
+  .sort-pool-box {
+    background: #FAF6EE;
+    border: 3px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 16px;
+  }
+
+  .sort-pool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 14px;
+    justify-items: center;
+  }
+
+  .photo-card {
+    width: 100%;
+    max-width: 175px;
+    aspect-ratio: 1 / 1;
+    background: #FFFFFF;
+    border: 4px solid var(--border-brown);
+    border-radius: 18px;
+    padding: 6px;
+    cursor: grab;
+    box-shadow: 0 5px 0 var(--border-brown);
+    transition: transform 0.12s ease, outline 0.12s ease;
+    overflow: hidden;
+    position: relative;
+    touch-action: manipulation;
+  }
+
+  .photo-card:active {
+    cursor: grabbing;
+  }
+
+  .photo-card.selected {
+    outline: 5px solid var(--accent-amber);
+    transform: scale(1.05);
+  }
+
+  .photo-card.wrong-shake {
+    animation: shake 0.35s ease;
+    border-color: #D9534F;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .feedback-banner {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    min-height: 36px;
+    margin-top: 14px;
+    color: var(--primary-green-dark);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- TOP CONTROL BAR -->
+  <header class="top-bar">
+    <div class="app-title">🚜 Farm Animals Review <span class="zh-hint">｜農場動物英文複習課</span></div>
+    <div class="toggle-group">
+      <button class="toggle-btn" id="btnToggleZh" type="button" onclick="toggleZh()">🔤 中文提示：開</button>
+      <button class="toggle-btn" id="btnToggleSound" type="button" onclick="toggleSound()">🔊 聲音：開</button>
+    </div>
+  </header>
+
+  <!-- DUAL PRIMARY MODE TABS -->
+  <nav class="mode-tabs" aria-label="主要學習模式">
+    <button class="mode-btn active" id="tabLearn" type="button" onclick="switchMode('learn')">📖 單字複習 (Learn)</button>
+    <button class="mode-btn" id="tabGames" type="button" onclick="switchMode('games')">🎮 互動遊戲 (Games)</button>
+  </nav>
+
+  <!-- ===================================================================
+       MODE 1: SINGLE-FOCUS VOCABULARY REVIEW (VERTICAL STACKED LAYOUT)
+       =================================================================== -->
+  <main class="main-panel" id="panelLearn">
+    <div class="animal-selector">
+      <button class="animal-tab active" id="sel-rooster" type="button" onclick="selectAnimal('rooster', true)">
+        <span>🐓 Rooster <span class="zh-hint">(公雞)</span></span>
+      </button>
+      <button class="animal-tab" id="sel-pig" type="button" onclick="selectAnimal('pig', true)">
+        <span>🐷 Pig <span class="zh-hint">(豬)</span></span>
+      </button>
+      <button class="animal-tab" id="sel-sheep" type="button" onclick="selectAnimal('sheep', true)">
+        <span>🐑 Sheep <span class="zh-hint">(羊)</span></span>
+      </button>
+    </div>
+
+    <div class="learn-stack">
+      <!-- TOP SECTION: Large Vocabulary Flashcard -->
+      <section class="flashcard-box" aria-label="單字大卡">
+        <div class="flashcard-top-row">
+          <div class="animal-svg-wrap" id="learnSvg" role="button" tabindex="0" onclick="onClickLearnSvg()"></div>
+          <div class="word-info-block">
+            <div class="word-display" id="learnWord">ROOSTER</div>
+            <div class="word-zh zh-hint" id="learnZh">公雞</div>
+          </div>
+        </div>
+        <div class="audio-btn-row">
+          <button class="action-pill primary" type="button" onclick="speakWord(currentAnimal)">
+            🔊 Word <span class="zh-hint">念單字</span>
+          </button>
+          <button class="action-pill amber" type="button" onclick="playAnimalSound(currentAnimal)">
+            🎵 Sound <span class="zh-hint">動物叫聲</span>
+          </button>
+          <button class="action-pill" type="button" onclick="speakSentence(currentAnimal)">
+            💬 Sentence <span class="zh-hint">念句子</span>
+          </button>
+        </div>
+        <div class="tpr-box zh-hint" id="learnTpr">🙌 動作提示：雙手比頭頂雞冠 ＋ 拍雙臂！</div>
+      </section>
+
+      <!-- BOTTOM SECTION: Full-Width Hollow Letter Tracing Whiteboard -->
+      <section class="trace-box" aria-label="空心字描紅白板">
+        <div class="trace-title">✏️ Letter Tracing <span class="zh-hint">｜手指描紅寫寫看</span></div>
+        <canvas id="traceCanvas" width="760" height="240"></canvas>
+        <div class="trace-tools">
+          <div class="color-dot active" style="background:#D9534F;" title="紅色畫筆" onclick="setTraceColor('#D9534F', this)"></div>
+          <div class="color-dot" style="background:#3A6B4C;" title="綠色畫筆" onclick="setTraceColor('#3A6B4C', this)"></div>
+          <div class="color-dot" style="background:#2B6CB0;" title="藍色畫筆" onclick="setTraceColor('#2B6CB0', this)"></div>
+          <button class="toggle-btn" type="button" onclick="clearTraceCanvas()">🧹 清除重寫</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================
+       MODE 2: INTERACTIVE GAMES (2x2 LOBBY & 4 GAMES)
+       =================================================================== -->
+  <section class="main-panel" id="panelGames" style="display:none;" aria-label="互動遊戲區">
+    <!-- 2x2 Game Lobby -->
+    <div id="gameLobby">
+      <div class="lobby-header">🎮 Choose a Game <span class="zh-hint">｜選擇一個小遊戲</span></div>
+      <div class="games-grid">
+        <div class="game-card" role="button" tabindex="0" onclick="openGame(1)">
+          <div class="game-icon">🔊</div>
+          <div class="game-name-en">1. Listen &amp; Tap</div>
+          <div class="game-name-zh zh-hint">聽音辨字選動物</div>
+        </div>
+        <div class="game-card" role="button" tabindex="0" onclick="openGame(2)">
+          <div class="game-icon">🍎</div>
+          <div class="game-name-en">2. Feeding Time</div>
+          <div class="game-name-zh zh-hint">餵食肚子餓小動物</div>
+        </div>
+        <div class="game-card" role="button" tabindex="0" onclick="openGame(3)">
+          <div class="game-icon">🧩</div>
+          <div class="game-name-en">3. Puzzle &amp; Speak</div>
+          <div class="game-name-zh zh-hint">拼圖拼好自己唸英文</div>
+        </div>
+        <div class="game-card" role="button" tabindex="0" onclick="openGame(4)">
+          <div class="game-icon">🔤</div>
+          <div class="game-name-en">4. Word Search</div>
+          <div class="game-name-zh zh-hint">單字找找看 (Words to Find)</div>
+        </div>
+        <div class="game-card" role="button" tabindex="0" onclick="openGame(5)" style="grid-column: 1 / -1;">
+          <div class="game-icon">📸</div>
+          <div class="game-name-en">5. Real Photo Sorting</div>
+          <div class="game-name-zh zh-hint">真實圖片分類（公雞 / 豬 / 羊）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Game Stage -->
+    <div id="gameStage" style="display:none;">
+      <div class="game-topbar">
+        <button class="toggle-btn" type="button" onclick="backToLobby()">⬅️ 返回遊戲選單</button>
+        <div id="gameStageTitle" style="font-size:1.25rem; font-weight:900;"></div>
+        <div class="star-badge">⭐ <span id="starCount">0</span></div>
+      </div>
+      <div id="gameContent"></div>
+      <div class="feedback-banner" id="gameFeedback"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* =====================================================================
+   1. ANIMAL DATA & HIGH-CONTRAST ORIGINAL SVG ILLUSTRATIONS
+   ===================================================================== */
+const ANIMALS = {
+  rooster: {
+    id: 'rooster',
+    emoji: '🐓',
+    word: 'ROOSTER',
+    label: 'Rooster',
+    zh: '公雞',
+    sentence: 'It is a rooster.',
+    tpr: '🙌 動作提示：雙手比頭頂雞冠 ＋ 拍雙臂！',
+    food: { emoji: '🌽', name: 'Corn', zh: '玉米' },
+    pillBg: '#FFB5D8',
+    pillBorder: '#D65C97'
+  },
+  pig: {
+    id: 'pig',
+    emoji: '🐷',
+    word: 'PIG',
+    label: 'Pig',
+    zh: '豬',
+    sentence: 'It is a pig.',
+    tpr: '🙌 動作提示：食指輕推鼻尖模仿豬鼻子！',
+    food: { emoji: '🍎', name: 'Apple', zh: '蘋果' },
+    pillBg: '#A8F0D1',
+    pillBorder: '#2D9B6E'
+  },
+  sheep: {
+    id: 'sheep',
+    emoji: '🐑',
+    word: 'SHEEP',
+    label: 'Sheep',
+    zh: '羊',
+    sentence: 'It is a sheep.',
+    tpr: '🙌 動作提示：雙手捲曲放耳旁當可愛羊角！',
+    food: { emoji: '🌿', name: 'Grass', zh: '青草' },
+    pillBg: '#FFE885',
+    pillBorder: '#C99B16'
+  }
+};
+
+function getAnimalSVG(type) {
+  if (type === 'rooster') {
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="#FFF3D6" stroke="#7C5836" stroke-width="5"/>
+      <!-- Tail Feathers -->
+      <path d="M45 125 Q20 85 52 72 Q38 100 62 115 Z" fill="#2E6F40"/>
+      <path d="M40 135 Q10 105 42 92 Q32 115 58 125 Z" fill="#D9534F"/>
+      <!-- Body -->
+      <ellipse cx="102" cy="122" rx="46" ry="38" fill="#E67E22" stroke="#5C3A1E" stroke-width="4"/>
+      <path d="M75 118 Q102 142 132 115" fill="none" stroke="#F5B041" stroke-width="6" stroke-linecap="round"/>
+      <!-- Head & Red Comb -->
+      <circle cx="128" cy="76" r="26" fill="#F39C12" stroke="#5C3A1E" stroke-width="4"/>
+      <path d="M112 52 C110 34, 124 34, 126 48 C130 32, 144 34, 140 50 C150 40, 158 52, 146 60 Z" fill="#E74C3C" stroke="#5C3A1E" stroke-width="3"/>
+      <!-- Beak & Wattle -->
+      <polygon points="152,74 172,80 152,86" fill="#F1C40F" stroke="#5C3A1E" stroke-width="3"/>
+      <ellipse cx="148" cy="95" rx="7" ry="11" fill="#E74C3C" stroke="#5C3A1E" stroke-width="3"/>
+      <!-- Eye -->
+      <circle cx="136" cy="72" r="5" fill="#2C1E12"/>
+      <circle cx="138" cy="70" r="1.8" fill="#FFF"/>
+      <!-- Legs -->
+      <path d="M92 158 L92 178 M82 178 L102 178 M114 158 L114 178 M104 178 L124 178" stroke="#D68910" stroke-width="5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (type === 'pig') {
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="#FDE8EC" stroke="#7C5836" stroke-width="5"/>
+      <!-- Ears -->
+      <ellipse cx="62" cy="58" rx="18" ry="26" transform="rotate(-25 62 58)" fill="#F598A8" stroke="#5C3A1E" stroke-width="4"/>
+      <ellipse cx="138" cy="58" rx="18" ry="26" transform="rotate(25 138 58)" fill="#F598A8" stroke="#5C3A1E" stroke-width="4"/>
+      <!-- Head -->
+      <circle cx="100" cy="108" r="56" fill="#FFB6C1" stroke="#5C3A1E" stroke-width="4"/>
+      <!-- Eyes -->
+      <circle cx="78" cy="92" r="6" fill="#2C1E12"/>
+      <circle cx="80" cy="90" r="2" fill="#FFF"/>
+      <circle cx="122" cy="92" r="6" fill="#2C1E12"/>
+      <circle cx="124" cy="90" r="2" fill="#FFF"/>
+      <!-- Snout -->
+      <ellipse cx="100" cy="116" rx="24" ry="17" fill="#FF8DA1" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="92" cy="116" r="4.5" fill="#5C3A1E"/>
+      <circle cx="108" cy="116" r="4.5" fill="#5C3A1E"/>
+      <!-- Smile -->
+      <path d="M88 140 Q100 150 112 140" fill="none" stroke="#5C3A1E" stroke-width="4" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" fill="#E8F4F8" stroke="#7C5836" stroke-width="5"/>
+    <!-- Fluffy Wool Cloud -->
+    <circle cx="72" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="100" cy="62" r="30" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="128" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="64" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="136" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="80" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <circle cx="120" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+    <!-- Droopy Ears -->
+    <ellipse cx="58" cy="96" rx="16" ry="9" transform="rotate(-20 58 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
+    <ellipse cx="142" cy="96" rx="16" ry="9" transform="rotate(20 142 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
+    <!-- Face -->
+    <ellipse cx="100" cy="106" rx="34" ry="38" fill="#6E4E3A" stroke="#3B2B1C" stroke-width="4"/>
+    <!-- Wool Forelock -->
+    <circle cx="88" cy="72" r="13" fill="#FFF"/>
+    <circle cx="102" cy="69" r="14" fill="#FFF"/>
+    <circle cx="114" cy="73" r="12" fill="#FFF"/>
+    <!-- Eyes & Smile -->
+    <circle cx="87" cy="102" r="5.5" fill="#FFF"/>
+    <circle cx="87" cy="102" r="3" fill="#1A110B"/>
+    <circle cx="113" cy="102" r="5.5" fill="#FFF"/>
+    <circle cx="113" cy="102" r="3" fill="#1A110B"/>
+    <path d="M90 122 Q100 131 110 122" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* =====================================================================
+   2. STATE, SPEECH SYNTHESIS & REALISTIC PROCEDURAL ANIMAL SOUNDS
+   ===================================================================== */
+let showZh = true;
+let soundOn = true;
+let currentAnimal = 'rooster';
+let stars = 0;
+let sharedAudioCtx = null;
+
+function getAudioContext() {
+  if (!sharedAudioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) sharedAudioCtx = new AudioCtx();
+  }
+  if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+    sharedAudioCtx.resume();
+  }
+  return sharedAudioCtx;
+}
+
+function toggleZh() {
+  showZh = !showZh;
+  document.body.classList.toggle('hide-zh', !showZh);
+  const btn = document.getElementById('btnToggleZh');
+  btn.textContent = showZh ? '🔤 中文提示：開' : '🔤 中文提示：關';
+  btn.classList.toggle('is-off', !showZh);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const btn = document.getElementById('btnToggleSound');
+  btn.textContent = soundOn ? '🔊 聲音：開' : '🔇 聲音：關';
+  btn.classList.toggle('is-off', !soundOn);
+  if (!soundOn && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speak(text, rate = 0.88) {
+  if (!soundOn || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function playBeep(freq = 520, duration = 0.14, type = 'sine') {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessChime() {
+  playBeep(523.25, 0.12);
+  setTimeout(() => playBeep(659.25, 0.12), 110);
+  setTimeout(() => playBeep(783.99, 0.25), 220);
+}
+
+/* Realistic Procedural Animal Sound Synthesis (Web Audio API) */
+function playRealisticAnimalAudio(key) {
+  if (!soundOn) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  if (key === 'rooster') {
+    const syllables = [
+      { start: 0.00, dur: 0.16, f0: 460, f1: 680, gain: 0.22 },
+      { start: 0.22, dur: 0.16, f0: 540, f1: 790, gain: 0.25 },
+      { start: 0.44, dur: 0.18, f0: 620, f1: 880, gain: 0.28 },
+      { start: 0.68, dur: 0.85, f0: 840, f1: 520, gain: 0.30, longTail: true }
+    ];
+    syllables.forEach(s => {
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(s.f0, now + s.start);
+      osc2.frequency.setValueAtTime(s.f0 * 2, now + s.start);
+
+      if (s.longTail) {
+        osc1.frequency.linearRampToValueAtTime(920, now + s.start + 0.15);
+        osc1.frequency.exponentialRampToValueAtTime(s.f1, now + s.start + s.dur);
+        osc2.frequency.linearRampToValueAtTime(1840, now + s.start + 0.15);
+        osc2.frequency.exponentialRampToValueAtTime(s.f1 * 2, now + s.start + s.dur);
+      } else {
+        osc1.frequency.exponentialRampToValueAtTime(s.f1, now + s.start + s.dur);
+        osc2.frequency.exponentialRampToValueAtTime(s.f1 * 2, now + s.start + s.dur);
+      }
+
+      filter.type = 'bandpass';
+      filter.frequency.value = 1450;
+      filter.Q.value = 2.4;
+
+      gain.gain.setValueAtTime(0.001, now + s.start);
+      gain.gain.linearRampToValueAtTime(s.gain, now + s.start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + s.start + s.dur);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now + s.start);
+      osc2.start(now + s.start);
+      osc1.stop(now + s.start + s.dur + 0.02);
+      osc2.stop(now + s.start + s.dur + 0.02);
+    });
+  } else if (key === 'pig') {
+    const grunts = [
+      { start: 0.00, dur: 0.30, base: 145, peak: 235 },
+      { start: 0.38, dur: 0.34, base: 135, peak: 255 }
+    ];
+    grunts.forEach(g => {
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const formant1 = ctx.createBiquadFilter();
+      const formant2 = ctx.createBiquadFilter();
+      const mainGain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(g.base, now + g.start);
+      osc.frequency.exponentialRampToValueAtTime(g.peak, now + g.start + g.dur * 0.55);
+      osc.frequency.exponentialRampToValueAtTime(115, now + g.start + g.dur);
+
+      lfo.type = 'sine';
+      lfo.frequency.value = 34;
+      lfoGain.gain.value = 24;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      formant1.type = 'bandpass';
+      formant1.frequency.value = 520;
+      formant1.Q.value = 3.2;
+
+      formant2.type = 'peaking';
+      formant2.frequency.value = 1150;
+      formant2.gain.value = 10;
+
+      mainGain.gain.setValueAtTime(0.001, now + g.start);
+      mainGain.gain.linearRampToValueAtTime(0.36, now + g.start + 0.04);
+      mainGain.gain.exponentialRampToValueAtTime(0.001, now + g.start + g.dur);
+
+      osc.connect(formant1);
+      formant1.connect(formant2);
+      formant2.connect(mainGain);
+      mainGain.connect(ctx.destination);
+
+      osc.start(now + g.start);
+      lfo.start(now + g.start);
+      osc.stop(now + g.start + g.dur + 0.02);
+      lfo.stop(now + g.start + g.dur + 0.02);
+    });
+  } else {
+    const bleats = [
+      { start: 0.00, dur: 0.72, freq: 310 },
+      { start: 0.82, dur: 0.65, freq: 295 }
+    ];
+    bleats.forEach(b => {
+      const osc = ctx.createOscillator();
+      const vibrato = ctx.createOscillator();
+      const vibGain = ctx.createGain();
+      const formant = ctx.createBiquadFilter();
+      const mainGain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(b.freq * 0.92, now + b.start);
+      osc.frequency.linearRampToValueAtTime(b.freq, now + b.start + 0.1);
+      osc.frequency.linearRampToValueAtTime(b.freq * 0.88, now + b.start + b.dur);
+
+      vibrato.type = 'sine';
+      vibrato.frequency.value = 15.5;
+      vibGain.gain.value = 22;
+      vibrato.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      formant.type = 'bandpass';
+      formant.frequency.value = 1180;
+      formant.Q.value = 2.6;
+
+      mainGain.gain.setValueAtTime(0.001, now + b.start);
+      mainGain.gain.linearRampToValueAtTime(0.28, now + b.start + 0.06);
+      mainGain.gain.setValueAtTime(0.25, now + b.start + b.dur - 0.12);
+      mainGain.gain.exponentialRampToValueAtTime(0.001, now + b.start + b.dur);
+
+      osc.connect(formant);
+      formant.connect(mainGain);
+      mainGain.connect(ctx.destination);
+
+      osc.start(now + b.start);
+      vibrato.start(now + b.start);
+      osc.stop(now + b.start + b.dur + 0.02);
+      vibrato.stop(now + b.start + b.dur + 0.02);
+    });
+  }
+}
+
+function addStar(n = 1) {
+  stars += n;
+  document.getElementById('starCount').textContent = stars;
+}
+
+function switchMode(mode) {
+  document.getElementById('tabLearn').classList.toggle('active', mode === 'learn');
+  document.getElementById('tabGames').classList.toggle('active', mode === 'games');
+  document.getElementById('panelLearn').style.display = mode === 'learn' ? 'block' : 'none';
+  document.getElementById('panelGames').style.display = mode === 'games' ? 'block' : 'none';
+  if (mode === 'learn') {
+    selectAnimal(currentAnimal, false);
+  } else {
+    backToLobby();
+  }
+}
+
+/* =====================================================================
+   3. MODE 1: SINGLE-FOCUS LEARN & HOLLOW LETTER TRACING CANVAS
+   ===================================================================== */
+let traceColor = '#D9534F';
+let isTracing = false;
+
+function selectAnimal(key, autoSpeak = true) {
+  currentAnimal = key;
+  ['rooster', 'pig', 'sheep'].forEach(k => {
+    document.getElementById('sel-' + k).classList.toggle('active', k === key);
+  });
+  const data = ANIMALS[key];
+  document.getElementById('learnSvg').innerHTML = getAnimalSVG(key);
+  document.getElementById('learnWord').textContent = data.word;
+  document.getElementById('learnZh').textContent = data.zh;
+  document.getElementById('learnTpr').textContent = data.tpr;
+  clearTraceCanvas();
+  if (autoSpeak) speakWord(key);
+}
+
+function onClickLearnSvg() {
+  const wrap = document.getElementById('learnSvg');
+  wrap.classList.remove('bounce');
+  void wrap.offsetWidth;
+  wrap.classList.add('bounce');
+  speakWord(currentAnimal);
+}
+
+function speakWord(key) {
+  speak(ANIMALS[key].label, 0.85);
+}
+
+function playAnimalSound(key) {
+  const wrap = document.getElementById('learnSvg');
+  wrap.classList.remove('bounce');
+  void wrap.offsetWidth;
+  wrap.classList.add('bounce');
+  playRealisticAnimalAudio(key);
+}
+
+function speakSentence(key) {
+  speak(ANIMALS[key].sentence, 0.85);
+}
+
+function setTraceColor(color, el) {
+  traceColor = color;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  playBeep(480, 0.08);
+}
+
+function clearTraceCanvas() {
+  const canvas = document.getElementById('traceCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.strokeStyle = '#E6DEC8';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([10, 10]);
+  ctx.beginPath();
+  ctx.moveTo(28, canvas.height * 0.74);
+  ctx.lineTo(canvas.width - 28, canvas.height * 0.74);
+  ctx.stroke();
+  ctx.restore();
+
+  const word = ANIMALS[currentAnimal].word;
+  const fontSize = word.length > 5 ? 112 : (word.length > 3 ? 132 : 152);
+  ctx.save();
+  ctx.font = `900 ${fontSize}px "Arial Black", "Noto Sans TC", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#F5EFE2';
+  ctx.fillText(word, canvas.width / 2, canvas.height / 2 + 4);
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#B8A68E';
+  ctx.setLineDash([8, 5]);
+  ctx.strokeText(word, canvas.width / 2, canvas.height / 2 + 4);
+  ctx.restore();
+}
+
+(function initTraceCanvas() {
+  const canvas = document.getElementById('traceCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function start(e) {
+    e.preventDefault();
+    isTracing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.fillStyle = traceColor;
+    ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+
+  function move(e) {
+    if (!isTracing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = traceColor;
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+
+  function end() {
+    isTracing = false;
+  }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+})();
+
+/* =====================================================================
+   4. MODE 2: GAME LOBBY & FOUR CLASSROOM GAMES
+   ===================================================================== */
+function backToLobby() {
+  document.getElementById('gameLobby').style.display = 'block';
+  document.getElementById('gameStage').style.display = 'none';
+  document.getElementById('gameFeedback').textContent = '';
+}
+
+function openGame(num) {
+  document.getElementById('gameLobby').style.display = 'none';
+  document.getElementById('gameStage').style.display = 'block';
+  document.getElementById('gameFeedback').textContent = '';
+  if (num === 1) startGame1();
+  if (num === 2) startGame2();
+  if (num === 3) startGame3();
+  if (num === 4) startGame4();
+  if (num === 5) startGame5();
+}
+
+function randomAnimalKey(exclude = null) {
+  const keys = ['rooster', 'pig', 'sheep'].filter(k => k !== exclude);
+  return keys[Math.floor(Math.random() * keys.length)];
+}
+
+/* --- GAME 1: LISTEN & TAP --- */
+let g1Target = 'rooster';
+let g1Locked = false;
+
+function startGame1() {
+  g1Locked = false;
+  document.getElementById('gameStageTitle').innerHTML = '🔊 Listen &amp; Tap <span class="zh-hint">｜聽音辨字</span>';
+  g1Target = randomAnimalKey(g1Target);
+  const keys = ['rooster', 'pig', 'sheep'].sort(() => Math.random() - 0.5);
+  document.getElementById('gameContent').innerHTML = `
+    <div style="text-align:center;">
+      <button class="action-pill primary" type="button" style="font-size:1.35rem; padding:16px 28px;" onclick="speak(ANIMALS['${g1Target}'].label, 0.85)">
+        🔊 Listen Again <span class="zh-hint">再聽一次</span>
+      </button>
+    </div>
+    <div class="g1-options">
+      ${keys.map(k => `
+        <div class="g1-choice" id="g1-${k}" role="button" tabindex="0" onclick="checkGame1('${k}')">
+          <div style="width:135px; height:135px; margin:0 auto;">${getAnimalSVG(k)}</div>
+          <div style="font-size:1.45rem; font-weight:900; margin-top:8px;">${ANIMALS[k].label}</div>
+          <div class="zh-hint" style="color:var(--text-muted); font-weight:800;">${ANIMALS[k].zh}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('gameFeedback').textContent = '';
+  setTimeout(() => speak(ANIMALS[g1Target].label, 0.85), 250);
+}
+
+function checkGame1(choice) {
+  if (g1Locked) return;
+  const card = document.getElementById('g1-' + choice);
+  if (choice === g1Target) {
+    g1Locked = true;
+    card.classList.add('correct');
+    playSuccessChime();
+    addStar(1);
+    speak('Great job! ' + ANIMALS[g1Target].label, 0.9);
+    document.getElementById('gameFeedback').innerHTML = `🎉 Great job! It's a <b>${ANIMALS[g1Target].label}</b>!`;
+    setTimeout(startGame1, 1450);
+  } else {
+    card.classList.remove('wrong');
+    void card.offsetWidth;
+    card.classList.add('wrong');
+    playBeep(240, 0.18, 'triangle');
+    speak('Try again! ' + ANIMALS[g1Target].label, 0.85);
+    document.getElementById('gameFeedback').innerHTML = `💪 再聽一次，找找看 <b>${ANIMALS[g1Target].label}</b>！`;
+  }
+}
+
+/* --- GAME 2: FEEDING TIME --- */
+let g2Target = 'pig';
+let g2Locked = false;
+
+function startGame2() {
+  g2Locked = false;
+  document.getElementById('gameStageTitle').innerHTML = '🍎 Feeding Time <span class="zh-hint">｜餵食小動物</span>';
+  g2Target = randomAnimalKey(g2Target);
+  const data = ANIMALS[g2Target];
+  document.getElementById('gameContent').innerHTML = `
+    <div class="g2-stage">
+      <div class="g2-animal-box" id="g2AnimalBox">${getAnimalSVG(g2Target)}</div>
+      <button class="action-pill primary" type="button" style="font-size:1.25rem; padding:14px 24px;" onclick="speak('Feed the ${data.label}!', 0.88)">
+        🔊 Feed the ${data.label}! <span class="zh-hint">（餵 ${data.zh} 吃東西）</span>
+      </button>
+      <div class="g2-foods">
+        ${['rooster', 'pig', 'sheep'].map(k => `
+          <button class="food-btn" id="food-${k}" type="button" onclick="checkGame2('${k}')">
+            <div style="font-size:2.9rem;">${ANIMALS[k].food.emoji}</div>
+            <div>${ANIMALS[k].food.name}</div>
+            <div class="zh-hint" style="font-size:0.95rem; color:var(--text-muted);">${ANIMALS[k].food.zh}</div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('gameFeedback').textContent = '';
+  setTimeout(() => speak('Feed the ' + data.label, 0.88), 250);
+}
+
+function checkGame2(choice) {
+  if (g2Locked) return;
+  const btn = document.getElementById('food-' + choice);
+  if (choice === g2Target) {
+    g2Locked = true;
+    btn.classList.add('correct');
+    const animalBox = document.getElementById('g2AnimalBox');
+    animalBox.classList.add('chew');
+    playSuccessChime();
+    addStar(1);
+    speak('Yummy! Thank you!', 0.92);
+    document.getElementById('gameFeedback').innerHTML = `😋 Yummy! <b>${ANIMALS[g2Target].label}</b> 吃飽了！`;
+    setTimeout(startGame2, 1550);
+  } else {
+    btn.classList.remove('wrong');
+    void btn.offsetWidth;
+    btn.classList.add('wrong');
+    playBeep(240, 0.18, 'triangle');
+    speak('Feed the ' + ANIMALS[g2Target].label, 0.88);
+    document.getElementById('gameFeedback').innerHTML = `💡 想想看，<b>${ANIMALS[g2Target].label}</b>（${ANIMALS[g2Target].zh}）喜歡吃什麼呢？`;
+  }
+}
+
+/* --- GAME 3: PUZZLE & SPEAK (NO PRE-SPOKEN ANSWER; STUDENT SPEAKS FIRST) --- */
+let g3Target = 'rooster';
+let g3Placed = [false, false, false, false];
+let g3SelectedPiece = null;
+
+function getPuzzlePieceSVG(type, idx) {
+  const vb = ['0 0 100 100', '100 0 100 100', '0 100 100 100', '100 100 100 100'][idx];
+  return getAnimalSVG(type).replace('viewBox="0 0 200 200"', `viewBox="${vb}"`);
+}
+
+function startGame3() {
+  document.getElementById('gameStageTitle').innerHTML = '🧩 Puzzle &amp; Speak <span class="zh-hint">｜拼圖拼好自己唸英文</span>';
+  g3Target = randomAnimalKey(g3Target);
+  g3Placed = [false, false, false, false];
+  g3SelectedPiece = null;
+  const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+
+  document.getElementById('gameContent').innerHTML = `
+    <div style="text-align:center; font-size:1.15rem; font-weight:800; margin-bottom:14px; color:var(--text-muted);">
+      👀 Look &amp; Put Together <span class="zh-hint">（先把拼圖拼起來，再自己大聲唸出英文喔！）</span>
+    </div>
+    <div class="puzzle-layout">
+      <div class="puzzle-board" id="puzzleBoard">
+        ${[0, 1, 2, 3].map(slot => `
+          <div class="puzzle-slot" id="slot-${slot}"
+               ondragover="event.preventDefault()"
+               ondrop="dropPuzzlePiece(event, ${slot})"
+               onclick="clickPuzzleSlot(${slot})">
+            <span style="font-size:1.75rem; font-weight:900; color:#C4B299;">${slot + 1}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="puzzle-tray" id="puzzleTray">
+        ${order.map(idx => `
+          <div class="puzzle-piece" id="piece-${idx}" draggable="true"
+               ondragstart="dragPuzzlePiece(event, ${idx})"
+               onclick="selectPuzzlePiece(${idx})">
+            ${getPuzzlePieceSVG(g3Target, idx)}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="puzzleCompleteArea"></div>
+  `;
+  document.getElementById('gameFeedback').textContent = '';
+}
+
+function dragPuzzlePiece(e, idx) {
+  e.dataTransfer.setData('text/plain', String(idx));
+  g3SelectedPiece = idx;
+}
+
+function selectPuzzlePiece(idx) {
+  g3SelectedPiece = idx;
+  document.querySelectorAll('.puzzle-piece').forEach(p => p.classList.remove('selected'));
+  const el = document.getElementById('piece-' + idx);
+  if (el) el.classList.add('selected');
+  playBeep(440, 0.08);
+}
+
+function dropPuzzlePiece(e, slot) {
+  e.preventDefault();
+  const idx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+  if (!Number.isNaN(idx)) {
+    placePieceIntoSlot(idx, slot);
+  }
+}
+
+function clickPuzzleSlot(slot) {
+  if (g3SelectedPiece !== null) {
+    placePieceIntoSlot(g3SelectedPiece, slot);
+  }
+}
+
+function placePieceIntoSlot(pieceIdx, slot) {
+  if (g3Placed[slot]) return;
+  if (pieceIdx === slot) {
+    g3Placed[slot] = true;
+    const slotEl = document.getElementById('slot-' + slot);
+    slotEl.classList.add('filled');
+    slotEl.innerHTML = getPuzzlePieceSVG(g3Target, pieceIdx);
+    const pieceEl = document.getElementById('piece-' + pieceIdx);
+    if (pieceEl) pieceEl.style.visibility = 'hidden';
+    g3SelectedPiece = null;
+    playBeep(587.33, 0.12);
+
+    if (g3Placed.every(Boolean)) {
+      onPuzzleFinished();
+    }
+  } else {
+    playBeep(240, 0.15, 'triangle');
+    document.getElementById('gameFeedback').textContent = '💡 看看形狀和位置，再試試看哪一格喔！';
+  }
+}
+
+function onPuzzleFinished() {
+  playSuccessChime();
+  addStar(1);
+  document.getElementById('gameFeedback').textContent = '';
+  const data = ANIMALS[g3Target];
+  document.getElementById('puzzleCompleteArea').innerHTML = `
+    <div class="speak-prompt-card">
+      <div style="font-size:1.5rem; font-weight:900; color:#8A5300; margin-bottom:8px;">
+        🎤 換你唸出英文！<span class="zh-hint">（拼對了，大聲唸唸看這是什麼動物？）</span>
+      </div>
+      <div style="font-size:2.45rem; font-weight:900; color:var(--primary-green-dark); letter-spacing:3px; margin-bottom:14px;">
+        ${data.word} <span class="zh-hint" style="font-size:1.35rem; color:var(--text-muted);">(${data.zh})</span>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="action-pill primary" type="button" style="font-size:1.2rem; max-width:260px;" onclick="speak('${data.label}', 0.85)">
+          🔊 聽標準發音確認
+        </button>
+        <button class="action-pill" type="button" style="font-size:1.2rem; max-width:220px;" onclick="startGame3()">
+          ➡️ 下一題拼圖
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+/* =====================================================================
+   5. GAME 4: WORD SEARCH (WORDS TO FIND) - REFERENCE SCREENSHOT STYLE
+   ===================================================================== */
+const WS_SIZE = 8;
+const WS_WORDS = ['ROOSTER', 'PIG', 'SHEEP'];
+const WS_KEY_MAP = { ROOSTER: 'rooster', PIG: 'pig', SHEEP: 'sheep' };
+
+let wsGrid = [];
+let wsPlacements = []; // { word, key, r, c, dir: 'H'|'V', found: false }
+let wsHintsUsed = 0;
+let wsIsDragging = false;
+let wsDragStart = null; // { r, c }
+let wsDragCurrent = null; // { r, c }
+let wsTapStart = null; // { r, c } for accessible two-tap selection
+
+function startGame4() {
+  document.getElementById('gameStageTitle').innerHTML = '🔤 Word Search <span class="zh-hint">｜單字找找看</span>';
+  generateWordSearchPuzzle();
+}
+
+function generateWordSearchPuzzle() {
+  wsHintsUsed = 0;
+  wsIsDragging = false;
+  wsDragStart = null;
+  wsDragCurrent = null;
+  wsTapStart = null;
+
+  // Attempt randomized placement (Horizontal L->R and Vertical T->B for special ed readability)
+  let success = false;
+  while (!success) {
+    wsGrid = Array.from({ length: WS_SIZE }, () => Array(WS_SIZE).fill(''));
+    wsPlacements = [];
+    const sortedWords = [...WS_WORDS].sort((a, b) => b.length - a.length);
+    let allPlaced = true;
+
+    for (const word of sortedWords) {
+      let placed = false;
+      const dirs = Math.random() < 0.5 ? ['H', 'V'] : ['V', 'H'];
+      for (let attempt = 0; attempt < 80 && !placed; attempt++) {
+        const dir = dirs[attempt % 2];
+        const maxR = dir === 'V' ? WS_SIZE - word.length : WS_SIZE - 1;
+        const maxC = dir === 'H' ? WS_SIZE - word.length : WS_SIZE - 1;
+        const r = Math.floor(Math.random() * (maxR + 1));
+        const c = Math.floor(Math.random() * (maxC + 1));
+
+        let fits = true;
+        for (let i = 0; i < word.length; i++) {
+          const nr = r + (dir === 'V' ? i : 0);
+          const nc = c + (dir === 'H' ? i : 0);
+          if (wsGrid[nr][nc] !== '' && wsGrid[nr][nc] !== word[i]) {
+            fits = false;
+            break;
+          }
+        }
+
+        if (fits) {
+          for (let i = 0; i < word.length; i++) {
+            const nr = r + (dir === 'V' ? i : 0);
+            const nc = c + (dir === 'H' ? i : 0);
+            wsGrid[nr][nc] = word[i];
+          }
+          wsPlacements.push({
+            word,
+            key: WS_KEY_MAP[word],
+            r,
+            c,
+            dir,
+            found: false
+          });
+          placed = true;
+        }
+      }
+      if (!placed) {
+        allPlaced = false;
+        break;
+      }
+    }
+    success = allPlaced;
+  }
+
+  // Fill remaining cells with clean uppercase letters
+  const fillerAlphabet = 'ABCDEFGHIKLMNOPRSTUWY';
+  for (let r = 0; r < WS_SIZE; r++) {
+    for (let c = 0; c < WS_SIZE; c++) {
+      if (wsGrid[r][c] === '') {
+        wsGrid[r][c] = fillerAlphabet[Math.floor(Math.random() * fillerAlphabet.length)];
+      }
+    }
+  }
+
+  // Keep consistent display order ROOSTER, PIG, SHEEP in the right panel
+  wsPlacements.sort((a, b) => WS_WORDS.indexOf(a.word) - WS_WORDS.indexOf(b.word));
+
+  renderWordSearchUI();
+  document.getElementById('gameFeedback').innerHTML = '';
+}
+
+function renderWordSearchUI() {
+  const foundCount = wsPlacements.filter(p => p.found).length;
+
+  let cellsHtml = '';
+  for (let r = 0; r < WS_SIZE; r++) {
+    for (let c = 0; c < WS_SIZE; c++) {
+      const isStart = wsTapStart && wsTapStart.r === r && wsTapStart.c === c;
+      cellsHtml += `<div class="ws-cell ${isStart ? 'start-selected' : ''}" data-r="${r}" data-c="${c}">${wsGrid[r][c]}</div>`;
+    }
+  }
+
+  const wordsHtml = wsPlacements.map(p => {
+    const info = ANIMALS[p.key];
+    const bgStyle = p.found ? `background:${info.pillBg}; border-color:${info.pillBorder};` : '';
+    return `
+      <div class="ws-word-pill ${p.found ? 'found' : ''}" style="${bgStyle}" onclick="speak('${info.label}', 0.85)">
+        <div class="ws-word-left">
+          <span style="font-size:1.5rem;">${info.emoji}</span>
+          <span>${p.word}</span>
+          <span class="zh-hint" style="font-size:1rem; color:var(--text-muted);">(${info.zh})</span>
+        </div>
+        <span class="ws-status-check">${p.found ? '✅' : '🔊'}</span>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('gameContent').innerHTML = `
+    <div class="ws-layout">
+      <!-- Left: Rounded Letter Grid -->
+      <div class="ws-left-col">
+        <div class="ws-grid-card" id="wsGridCard">
+          <div class="ws-pill-layer" id="wsPillLayer"></div>
+          <div class="ws-grid" id="wsGridEl">${cellsHtml}</div>
+        </div>
+        <div class="ws-caption">
+          Drag across letters to select words <span class="zh-hint">（用手指滑過字母，或先點第一個字再點最後一個字）</span>
+        </div>
+      </div>
+
+      <!-- Right: WORDS TO FIND Panel -->
+      <div class="ws-right-card">
+        <div>
+          <div class="ws-right-header">WORDS TO FIND <span class="zh-hint" style="font-size:0.95rem;">｜找出單字</span></div>
+          <div class="ws-word-list" style="margin-top:14px;">
+            ${wordsHtml}
+          </div>
+        </div>
+
+        <div class="ws-controls-row">
+          <button class="toggle-btn" type="button" onclick="useWordSearchHint()">💡 提示 (Hint)</button>
+          <button class="toggle-btn" type="button" onclick="generateWordSearchPuzzle()">🔄 換一張字謎</button>
+        </div>
+
+        <div class="ws-footer-stats">
+          <div class="ws-stats-text">
+            <span>Found: ${foundCount}/${WS_WORDS.length}</span>
+            <span>Hints: ${wsHintsUsed}</span>
+          </div>
+          <div class="ws-progress-track">
+            <div class="ws-progress-fill" style="width:${(foundCount / WS_WORDS.length) * 100}%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  bindWordSearchEvents();
+  drawWordSearchPills();
+}
+
+function getStraightLineCells(start, end) {
+  if (!start || !end) return [];
+  const dr = end.r - start.r;
+  const dc = end.c - start.c;
+
+  // Snap to horizontal or vertical straight line for forgiving touch dragging
+  if (Math.abs(dr) >= Math.abs(dc)) {
+    const step = dr === 0 ? 0 : (dr > 0 ? 1 : -1);
+    const len = Math.abs(dr) + 1;
+    const cells = [];
+    for (let i = 0; i < len; i++) {
+      cells.push({ r: start.r + i * step, c: start.c });
+    }
+    return cells;
+  } else {
+    const step = dc > 0 ? 1 : -1;
+    const len = Math.abs(dc) + 1;
+    const cells = [];
+    for (let i = 0; i < len; i++) {
+      cells.push({ r: start.r, c: start.c + i * step });
+    }
+    return cells;
+  }
+}
+
+function drawWordSearchPills() {
+  const layer = document.getElementById('wsPillLayer');
+  const gridEl = document.getElementById('wsGridEl');
+  if (!layer || !gridEl) return;
+  layer.innerHTML = '';
+
+  const rect = gridEl.getBoundingClientRect();
+  if (rect.width === 0) return;
+
+  const cellW = rect.width / WS_SIZE;
+  const cellH = rect.height / WS_SIZE;
+
+  function appendPill(cells, bgColor, borderColor) {
+    if (!cells || cells.length === 0) return;
+    let minR = Infinity, maxR = -Infinity, minC = Infinity, maxC = -Infinity;
+    cells.forEach(({ r, c }) => {
+      if (r < minR) minR = r;
+      if (r > maxR) maxR = r;
+      if (c < minC) minC = c;
+      if (c > maxC) maxC = c;
+    });
+
+    const pad = 4;
+    const pill = document.createElement('div');
+    pill.className = 'ws-pill';
+    pill.style.left = (minC * cellW + pad) + 'px';
+    pill.style.top = (minR * cellH + pad) + 'px';
+    pill.style.width = ((maxC - minC + 1) * cellW - pad * 2) + 'px';
+    pill.style.height = ((maxR - minR + 1) * cellH - pad * 2) + 'px';
+    pill.style.background = bgColor;
+    if (borderColor) {
+      pill.style.border = `2.5px solid ${borderColor}`;
+    }
+    layer.appendChild(pill);
+  }
+
+  // Draw all already-found words as colored rounded pastel bars
+  wsPlacements.forEach(p => {
+    if (!p.found) return;
+    const cells = [];
+    for (let i = 0; i < p.word.length; i++) {
+      cells.push({
+        r: p.r + (p.dir === 'V' ? i : 0),
+        c: p.c + (p.dir === 'H' ? i : 0)
+      });
+    }
+    const info = ANIMALS[p.key];
+    appendPill(cells, info.pillBg, info.pillBorder);
+  });
+
+  // Draw active drag preview highlight bar
+  if (wsIsDragging && wsDragStart && wsDragCurrent) {
+    const previewCells = getStraightLineCells(wsDragStart, wsDragCurrent);
+    appendPill(previewCells, 'rgba(186, 225, 255, 0.78)', '#4A90E2');
+  }
+}
+
+function getCellFromClientXY(clientX, clientY) {
+  const gridEl = document.getElementById('wsGridEl');
+  if (!gridEl) return null;
+  const rect = gridEl.getBoundingClientRect();
+  if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+    return null;
+  }
+  const c = Math.min(WS_SIZE - 1, Math.max(0, Math.floor((clientX - rect.left) / (rect.width / WS_SIZE))));
+  const r = Math.min(WS_SIZE - 1, Math.max(0, Math.floor((clientY - rect.top) / (rect.height / WS_SIZE))));
+  return { r, c };
+}
+
+function bindWordSearchEvents() {
+  const card = document.getElementById('wsGridCard');
+  if (!card) return;
+
+  function onPointerDown(clientX, clientY) {
+    const cell = getCellFromClientXY(clientX, clientY);
+    if (!cell) return;
+    wsIsDragging = true;
+    wsDragStart = cell;
+    wsDragCurrent = cell;
+    drawWordSearchPills();
+  }
+
+  function onPointerMove(clientX, clientY) {
+    if (!wsIsDragging) return;
+    const cell = getCellFromClientXY(clientX, clientY);
+    if (cell && (cell.r !== wsDragCurrent.r || cell.c !== wsDragCurrent.c)) {
+      wsDragCurrent = cell;
+      drawWordSearchPills();
+    }
+  }
+
+  function onPointerUp() {
+    if (!wsIsDragging) return;
+    wsIsDragging = false;
+
+    // Single cell tap -> support accessible two-tap (tap first letter, then tap last letter)
+    if (wsDragStart && wsDragCurrent && wsDragStart.r === wsDragCurrent.r && wsDragStart.c === wsDragCurrent.c) {
+      if (!wsTapStart) {
+        wsTapStart = { ...wsDragStart };
+        playBeep(440, 0.08);
+        renderWordSearchUI();
+      } else if (wsTapStart.r === wsDragStart.r && wsTapStart.c === wsDragStart.c) {
+        wsTapStart = null;
+        renderWordSearchUI();
+      } else {
+        const line = getStraightLineCells(wsTapStart, wsDragStart);
+        wsTapStart = null;
+        evaluateWordSelection(line);
+      }
+    } else if (wsDragStart && wsDragCurrent) {
+      wsTapStart = null;
+      const line = getStraightLineCells(wsDragStart, wsDragCurrent);
+      evaluateWordSelection(line);
+    }
+
+    wsDragStart = null;
+    wsDragCurrent = null;
+    drawWordSearchPills();
+  }
+
+  card.onmousedown = e => {
+    e.preventDefault();
+    onPointerDown(e.clientX, e.clientY);
+  };
+  window.onmousemove = e => {
+    if (wsIsDragging) onPointerMove(e.clientX, e.clientY);
+  };
+  window.onmouseup = () => {
+    if (wsIsDragging) onPointerUp();
+  };
+
+  card.ontouchstart = e => {
+    e.preventDefault();
+    const t = e.touches[0];
+    onPointerDown(t.clientX, t.clientY);
+  };
+  card.ontouchmove = e => {
+    e.preventDefault();
+    const t = e.touches[0];
+    onPointerMove(t.clientX, t.clientY);
+  };
+  card.ontouchend = e => {
+    e.preventDefault();
+    onPointerUp();
+  };
+}
+
+function evaluateWordSelection(cells) {
+  if (!cells || cells.length < 2) {
+    renderWordSearchUI();
+    return;
+  }
+
+  const forwardStr = cells.map(({ r, c }) => wsGrid[r][c]).join('');
+  const reverseStr = [...cells].reverse().map(({ r, c }) => wsGrid[r][c]).join('');
+
+  const match = wsPlacements.find(
+    p => !p.found && (p.word === forwardStr || p.word === reverseStr)
+  );
+
+  if (match) {
+    match.found = true;
+    playSuccessChime();
+    addStar(1);
+    const info = ANIMALS[match.key];
+    speak(info.label + '!', 0.9);
+    renderWordSearchUI();
+
+    const allDone = wsPlacements.every(p => p.found);
+    if (allDone) {
+      addStar(2);
+      document.getElementById('gameFeedback').innerHTML =
+        `🎉 Awesome! 你把 <b>ROOSTER</b>、<b>PIG</b>、<b>SHEEP</b> 全部都找到了！`;
+    } else {
+      document.getElementById('gameFeedback').innerHTML =
+        `✨ 找到 <b>${info.word}</b>（${info.zh}）了！繼續找下一個單字！`;
+    }
+  } else {
+    playBeep(240, 0.14, 'triangle');
+    renderWordSearchUI();
+  }
+}
+
+function useWordSearchHint() {
+  const unfound = wsPlacements.find(p => !p.found);
+  if (!unfound) return;
+  wsHintsUsed += 1;
+  renderWordSearchUI();
+
+  const targetCell = document.querySelector(`.ws-cell[data-r="${unfound.r}"][data-c="${unfound.c}"]`);
+  if (targetCell) {
+    targetCell.classList.remove('hint-pulse');
+    void targetCell.offsetWidth;
+    targetCell.classList.add('hint-pulse');
+  }
+  const info = ANIMALS[unfound.key];
+  speak('Find ' + info.label, 0.88);
+  document.getElementById('gameFeedback').innerHTML =
+    `💡 提示：找找看發亮的 <b>${unfound.word[0]}</b>，它是 <b>${info.word}</b>（${info.zh}）的第一個字母！`;
+}
+
+/* =====================================================================
+   6. GAME 5: REAL PHOTO SORTING (真實圖片分類 - 每個單字 3 張真實照片)
+   ===================================================================== */
+const REAL_ANIMAL_PHOTOS = [
+  // Rooster (3 distinct real photographic images)
+  {
+    id: 'r1',
+    type: 'rooster',
+    alt: 'Real Rooster 1',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Brown_Leghorn_rooster_in_Australia.jpg/480px-Brown_Leghorn_rooster_in_Australia.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 'r2',
+    type: 'rooster',
+    alt: 'Real Rooster 2',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/480px-Male_and_female_chicken_sitting_together.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 'r3',
+    type: 'rooster',
+    alt: 'Real Rooster 3',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Red_Junglefowl_%28Gallus_gallus%29_-_Khao_Yai.jpg/480px-Red_Junglefowl_%28Gallus_gallus%29_-_Khao_Yai.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=480&q=80'
+  },
+  // Pig (3 distinct real photographic images)
+  {
+    id: 'p1',
+    type: 'pig',
+    alt: 'Real Pig 1',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/480px-Pig_farm_Vampula_9.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 'p2',
+    type: 'pig',
+    alt: 'Real Pig 2',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Domestic_pig_in_mud.jpg/480px-Domestic_pig_in_mud.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1604848698030-c434ba08ece1?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 'p3',
+    type: 'pig',
+    alt: 'Real Pig 3',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Berkshire_pig.jpg/480px-Berkshire_pig.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1593179357196-ea11a2e7c119?auto=format&fit=crop&w=480&q=80'
+  },
+  // Sheep (3 distinct real photographic images)
+  {
+    id: 's1',
+    type: 'sheep',
+    alt: 'Real Sheep 1',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/480px-Flock_of_sheep.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 's2',
+    type: 'sheep',
+    alt: 'Real Sheep 2',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sheep_in_gray.jpg/480px-Sheep_in_gray.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=480&q=80'
+  },
+  {
+    id: 's3',
+    type: 'sheep',
+    alt: 'Real Sheep 3',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Suffolk_sheep_01.jpg/480px-Suffolk_sheep_01.jpg',
+    fallbackUrl: 'https://images.unsplash.com/photo-1533415648777-407b626eb0fa?auto=format&fit=crop&w=480&q=80'
+  }
+];
+
+function createOfflinePhotoDataURI(type, variantIdx) {
+  const palettes = {
+    rooster: ['#D97724', '#B93829', '#C88A1E'],
+    pig: ['#F29CAB', '#E88396', '#D97B8D'],
+    sheep: ['#EAE6DF', '#DCD6CC', '#F3F0EA']
+  };
+  const bgSky = ['#A8D5E5', '#B9E2B2', '#F4DFB6'][variantIdx % 3];
+  const coat = palettes[type][variantIdx % 3];
+  const label = type.toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+    <rect width="240" height="155" fill="${bgSky}"/>
+    <rect y="155" width="240" height="85" fill="#7FB069"/>
+    <circle cx="120" cy="125" r="64" fill="${coat}" stroke="#4A3520" stroke-width="5"/>
+    <text x="120" y="136" font-family="sans-serif" font-size="24" font-weight="900" fill="#2B1E12" text-anchor="middle">${label}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function handleRealPhotoError(imgEl, type, idx, fallbackUrl) {
+  if (!imgEl.dataset.triedFallback && fallbackUrl) {
+    imgEl.dataset.triedFallback = '1';
+    imgEl.src = fallbackUrl;
+  } else {
+    imgEl.onerror = null;
+    imgEl.src = createOfflinePhotoDataURI(type, idx);
+  }
+}
+
+let g5Deck = [];
+let g5SortedByBucket = { rooster: [], pig: [], sheep: [] };
+let g5SelectedPhotoId = null;
+
+function startGame5() {
+  document.getElementById('gameStageTitle').innerHTML = '📸 Real Photo Sorting <span class="zh-hint">｜真實圖片分類</span>';
+  g5SortedByBucket = { rooster: [], pig: [], sheep: [] };
+  g5SelectedPhotoId = null;
+  // Shuffle all 9 real photos (3 Rooster, 3 Pig, 3 Sheep)
+  g5Deck = REAL_ANIMAL_PHOTOS.map((p, idx) => ({ ...p, idx, sorted: false }))
+    .sort(() => Math.random() - 0.5);
+  renderGame5();
+  document.getElementById('gameFeedback').innerHTML =
+    '📸 Put each real photo into the right group! <span class="zh-hint">（拖曳圖片，或先點照片再點上方的動物分類框！）</span>';
+}
+
+function renderGame5() {
+  const remaining = g5Deck.filter(p => !p.sorted);
+  const bucketKeys = ['rooster', 'pig', 'sheep'];
+
+  const bucketsHtml = bucketKeys.map(key => {
+    const info = ANIMALS[key];
+    const items = g5SortedByBucket[key];
+    const readyCls = g5SelectedPhotoId ? 'ready-target' : '';
+    return `
+      <div class="sort-bucket ${readyCls}" id="bucket-${key}"
+           ondragover="onBucketDragOver(event, '${key}')"
+           ondragleave="onBucketDragLeave('${key}')"
+           ondrop="onBucketDrop(event, '${key}')"
+           onclick="onBucketClick('${key}')">
+        <div class="sort-bucket-header">
+          <span style="font-size:1.75rem;">${info.emoji}</span>
+          <span>${info.word}</span>
+          <span class="zh-hint" style="font-size:1rem; color:var(--text-muted);">(${info.zh})</span>
+          <button class="toggle-btn" type="button" style="padding:4px 9px; font-size:0.9rem; margin-left:4px;"
+                  onclick="event.stopPropagation(); speak('${info.label}', 0.85)">🔊</button>
+        </div>
+        <div class="sort-bucket-tray">
+          ${items.length === 0
+            ? `<span style="color:#9E8D78; font-weight:800; font-size:0.95rem;">⬇️ 放這裡 (${items.length}/3)</span>`
+            : items.map(item => `
+                <img class="sorted-thumb" src="${item.url}" alt="${item.alt}"
+                     onerror="handleRealPhotoError(this, '${item.type}', ${item.idx}, '${item.fallbackUrl}')" />
+              `).join('')
+          }
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const cardsHtml = remaining.map(item => {
+    const isSel = g5SelectedPhotoId === item.id;
+    return `
+      <div class="photo-card ${isSel ? 'selected' : ''}" id="pcard-${item.id}" draggable="true"
+           ondragstart="onPhotoDragStart(event, '${item.id}')"
+           onclick="onPhotoCardClick('${item.id}')">
+        <img src="${item.url}" alt="${item.alt}"
+             onerror="handleRealPhotoError(this, '${item.type}', ${item.idx}, '${item.fallbackUrl}')" />
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('gameContent').innerHTML = `
+    <div class="sort-buckets">
+      ${bucketsHtml}
+    </div>
+    <div class="sort-pool-box">
+      ${remaining.length > 0
+        ? `<div class="sort-pool-grid">${cardsHtml}</div>`
+        : `<div style="text-align:center; padding:18px;">
+             <div style="font-size:1.6rem; font-weight:900; color:var(--primary-green-dark); margin-bottom:12px;">
+               🎉 太棒了！9 張真實動物照片全部都分類正確囉！
+             </div>
+             <button class="action-pill primary" type="button" style="max-width:260px; font-size:1.2rem;" onclick="startGame5()">
+               🔄 再玩一次分類
+             </button>
+           </div>`
+      }
+    </div>
+  `;
+}
+
+function onPhotoDragStart(e, photoId) {
+  e.dataTransfer.setData('text/plain', photoId);
+  g5SelectedPhotoId = photoId;
+}
+
+function onPhotoCardClick(photoId) {
+  g5SelectedPhotoId = (g5SelectedPhotoId === photoId) ? null : photoId;
+  playBeep(460, 0.08);
+  renderGame5();
+}
+
+function onBucketDragOver(e, bucketKey) {
+  e.preventDefault();
+  const el = document.getElementById('bucket-' + bucketKey);
+  if (el) el.classList.add('drag-over');
+}
+
+function onBucketDragLeave(bucketKey) {
+  const el = document.getElementById('bucket-' + bucketKey);
+  if (el) el.classList.remove('drag-over');
+}
+
+function onBucketDrop(e, bucketKey) {
+  e.preventDefault();
+  onBucketDragLeave(bucketKey);
+  const photoId = e.dataTransfer.getData('text/plain') || g5SelectedPhotoId;
+  if (photoId) {
+    evaluatePhotoSort(photoId, bucketKey);
+  }
+}
+
+function onBucketClick(bucketKey) {
+  if (!g5SelectedPhotoId) {
+    speak(ANIMALS[bucketKey].label, 0.85);
+    return;
+  }
+  evaluatePhotoSort(g5SelectedPhotoId, bucketKey);
+}
+
+function evaluatePhotoSort(photoId, bucketKey) {
+  const item = g5Deck.find(p => p.id === photoId && !p.sorted);
+  if (!item) return;
+
+  if (item.type === bucketKey) {
+    item.sorted = true;
+    g5SortedByBucket[bucketKey].push(item);
+    g5SelectedPhotoId = null;
+    playSuccessChime();
+    addStar(1);
+    const info = ANIMALS[bucketKey];
+    speak(info.label + '!', 0.9);
+    renderGame5();
+
+    const bucketEl = document.getElementById('bucket-' + bucketKey);
+    if (bucketEl) {
+      bucketEl.classList.add('bucket-flash');
+      setTimeout(() => bucketEl.classList.remove('bucket-flash'), 450);
+    }
+
+    const leftCount = g5Deck.filter(p => !p.sorted).length;
+    if (leftCount === 0) {
+      addStar(2);
+      document.getElementById('gameFeedback').innerHTML =
+        '🏆 Awesome! 所有的 <b>Rooster</b>、<b>Pig</b>、<b>Sheep</b> 真實照片都分類完成了！';
+    } else {
+      document.getElementById('gameFeedback').innerHTML =
+        `✅ 正確！這是 <b>${info.word}</b>（${info.zh}），還剩下 <b>${leftCount}</b> 張照片！`;
+    }
+  } else {
+    playBeep(240, 0.16, 'triangle');
+    const cardEl = document.getElementById('pcard-' + photoId);
+    if (cardEl) {
+      cardEl.classList.remove('wrong-shake');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('wrong-shake');
+    }
+    const targetInfo = ANIMALS[bucketKey];
+    speak('Not ' + targetInfo.label + '. Try again!', 0.88);
+    document.getElementById('gameFeedback').innerHTML =
+      `💪 這張不是 <b>${targetInfo.word}</b>（${targetInfo.zh}）喔，仔細看看牠的特徵再放放看！`;
+  }
+}
+
+// Re-align Word Search highlight pills smoothly on window resize
+window.addEventListener('resize', () => {
+  if (document.getElementById('wsPillLayer')) {
+    drawWordSearchPills();
+  }
+});
+
+// Initialize default animal on page load
+selectAnimal('rooster', false);
+</script>
+</body>
+</html>
