@@ -40,7 +40,7 @@
   }
 
   .container {
-    max-width: 1060px;
+    max-width: 1080px;
     margin: 0 auto;
   }
 
@@ -85,22 +85,27 @@
   }
 
   .toggle-btn {
+    min-height: 56px;
     background: var(--card-bg);
     border: 3px solid var(--border-brown);
-    border-radius: 14px;
-    padding: 9px 15px;
-    font-size: 1rem;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-size: 1.05rem;
     font-weight: 800;
     font-family: inherit;
     color: var(--text-dark);
     cursor: pointer;
-    box-shadow: 0 3px 0 var(--border-brown);
+    box-shadow: 0 4px 0 var(--border-brown);
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
 
   .toggle-btn:active {
-    transform: translateY(2px);
+    transform: translateY(3px);
     box-shadow: 0 1px 0 var(--border-brown);
   }
 
@@ -118,6 +123,7 @@
   }
 
   .mode-btn {
+    min-height: 62px;
     padding: 16px 14px;
     font-size: clamp(1.15rem, 2.5vw, 1.45rem);
     font-weight: 900;
@@ -166,20 +172,27 @@
     margin-bottom: 20px;
   }
 
+  @media (max-width: 600px) {
+    .animal-selector {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   .animal-tab {
+    min-height: 60px;
     background: var(--accent-soft);
     border: 3px solid var(--border-brown);
     border-radius: 18px;
-    padding: 12px 8px;
-    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    padding: 12px 10px;
+    font-size: clamp(1.08rem, 2.2vw, 1.32rem);
     font-weight: 900;
     font-family: inherit;
     cursor: pointer;
     box-shadow: 0 4px 0 var(--border-brown);
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 6px;
     color: var(--text-dark);
     transition: transform 0.1s, background-color 0.15s;
     touch-action: manipulation;
@@ -208,12 +221,12 @@
     background: #FAF6EE;
     border: 3px solid var(--border-brown);
     border-radius: 22px;
-    padding: 20px;
+    padding: 24px 20px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
   }
 
   .flashcard-top-row {
@@ -221,16 +234,21 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 28px;
     width: 100%;
   }
 
+  /* Single Large 250x250 SVG Animal Illustration Stage */
   .animal-svg-wrap {
-    width: 190px;
-    height: 190px;
+    width: 250px;
+    height: 250px;
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     flex-shrink: 0;
+  }
+
+  .animal-svg-wrap:hover {
+    transform: scale(1.03);
   }
 
   .animal-svg-wrap.bounce {
@@ -239,8 +257,8 @@
 
   @keyframes popBounce {
     0% { transform: scale(1); }
-    30% { transform: scale(1.12) rotate(-4deg); }
-    65% { transform: scale(1.08) rotate(4deg); }
+    30% { transform: scale(1.1) rotate(-3deg); }
+    65% { transform: scale(1.06) rotate(3deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
 
@@ -252,7 +270,7 @@
   }
 
   .word-display {
-    font-size: clamp(2.8rem, 6vw, 4rem);
+    font-size: clamp(3rem, 6.5vw, 4.4rem);
     font-weight: 900;
     letter-spacing: 5px;
     color: var(--primary-green-dark);
@@ -260,10 +278,10 @@
   }
 
   .word-zh {
-    font-size: 1.6rem;
+    font-size: 1.75rem;
     font-weight: 800;
     color: var(--text-muted);
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .audio-btn-row {
@@ -272,14 +290,15 @@
     flex-wrap: wrap;
     justify-content: center;
     width: 100%;
-    max-width: 720px;
+    max-width: 760px;
   }
 
   .action-pill {
+    min-height: 58px;
     flex: 1;
-    min-width: 150px;
-    padding: 13px 16px;
-    font-size: 1.1rem;
+    min-width: 165px;
+    padding: 14px 18px;
+    font-size: 1.15rem;
     font-weight: 800;
     font-family: inherit;
     border-radius: 16px;
@@ -290,6 +309,10 @@
     box-shadow: 0 4px 0 var(--border-brown);
     transition: transform 0.08s ease;
     touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
 
   .action-pill.primary {
@@ -310,18 +333,6 @@
   .action-pill:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 var(--border-brown);
-  }
-
-  .tpr-box {
-    background: #FFFFFF;
-    border: 3px dashed var(--border-brown);
-    border-radius: 14px;
-    padding: 10px 16px;
-    font-size: 1.05rem;
-    font-weight: 800;
-    width: 100%;
-    max-width: 720px;
-    color: var(--text-dark);
   }
 
   /* Bottom Full-Width Hollow Letter Tracing Whiteboard */
@@ -364,8 +375,8 @@
   }
 
   .color-dot {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: 3px solid var(--border-brown);
     cursor: pointer;
@@ -374,21 +385,126 @@
   }
 
   .color-dot.active {
-    transform: scale(1.18);
+    transform: scale(1.16);
     box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--border-brown);
   }
 
   /* =====================================================================
-     4. MODE 2: 2x2 GAME LOBBY & FOUR CLASSROOM GAMES
+     4. MODE 2: GAME WORD SETTINGS PANEL & 2x2 ILLUSTRATION GAME LOBBY
      ===================================================================== */
+  .word-settings-card {
+    background: #FAF6EE;
+    border: 3px solid var(--border-brown);
+    border-radius: 22px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+
+  .word-settings-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .word-settings-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .selected-count-badge {
+    background: var(--primary-green);
+    color: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .preset-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .preset-btn {
+    min-height: 56px;
+    background: #FFFFFF;
+    border: 2.5px solid var(--border-brown);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-family: inherit;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border-brown);
+    touch-action: manipulation;
+  }
+
+  .preset-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border-brown);
+  }
+
+  .word-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .word-checkbox-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .word-check-pill {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 3px solid var(--border-brown);
+    background: #EFE9DC;
+    color: #7D6B58;
+    font-size: 1.08rem;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border-brown);
+    transition: all 0.12s ease;
+    touch-action: manipulation;
+  }
+
+  .word-check-pill.checked {
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border-color: var(--primary-green);
+    box-shadow: 0 4px 0 var(--primary-green-dark);
+  }
+
+  .word-check-pill:active {
+    transform: translateY(2px);
+  }
+
   .lobby-header {
     text-align: center;
     font-size: clamp(1.35rem, 3vw, 1.85rem);
     font-weight: 900;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     color: var(--text-dark);
   }
 
+  /* Clean 2x2 Grid of 4 Illustration-Based Games */
   .games-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -405,7 +521,7 @@
     background: #FAF6EE;
     border: 4px solid var(--border-brown);
     border-radius: 22px;
-    padding: 24px 16px;
+    padding: 26px 16px;
     text-align: center;
     cursor: pointer;
     box-shadow: 0 5px 0 var(--border-brown);
@@ -423,19 +539,19 @@
   }
 
   .game-icon {
-    font-size: 3.3rem;
+    font-size: 3.4rem;
     margin-bottom: 8px;
     line-height: 1.1;
   }
 
   .game-name-en {
-    font-size: 1.35rem;
+    font-size: 1.38rem;
     font-weight: 900;
     color: var(--primary-green-dark);
   }
 
   .game-name-zh {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 800;
     color: var(--text-muted);
     margin-top: 4px;
@@ -453,11 +569,18 @@
     border-bottom: 3px dashed #D8CBB8;
   }
 
+  .game-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
   .star-badge {
     background: #FFF3CD;
     border: 3px solid var(--accent-amber);
     border-radius: 999px;
-    padding: 6px 18px;
+    padding: 8px 18px;
     font-size: 1.25rem;
     font-weight: 900;
     color: #8A5300;
@@ -471,7 +594,7 @@
     margin-top: 18px;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .g1-options {
       grid-template-columns: 1fr;
     }
@@ -514,8 +637,8 @@
   }
 
   .g2-animal-box {
-    width: 180px;
-    height: 180px;
+    width: 195px;
+    height: 195px;
     transition: transform 0.2s ease;
   }
 
@@ -528,10 +651,17 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
     width: 100%;
-    max-width: 660px;
+    max-width: 720px;
+  }
+
+  @media (max-width: 540px) {
+    .g2-foods {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   .food-btn {
+    min-height: 92px;
     background: #FFFFFF;
     border: 4px solid var(--border-brown);
     border-radius: 20px;
@@ -641,7 +771,7 @@
   }
 
   /* =====================================================================
-     5. GAME 4: WORD SEARCH (WORDS TO FIND) - REFERENCE STYLE
+     5. GAME 4: WORD SEARCH (10x10 WORDS TO FIND)
      ===================================================================== */
   .ws-layout {
     display: grid;
@@ -650,7 +780,7 @@
     align-items: stretch;
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 820px) {
     .ws-layout {
       grid-template-columns: 1fr;
     }
@@ -665,12 +795,12 @@
   .ws-grid-card {
     position: relative;
     width: 100%;
-    max-width: 490px;
+    max-width: 520px;
     aspect-ratio: 1 / 1;
     background: #FFFFFF;
     border: 4px solid #2B2118;
     border-radius: 24px;
-    padding: 14px;
+    padding: 12px;
     box-shadow: 5px 6px 0 #2B2118;
     touch-action: none;
   }
@@ -681,19 +811,19 @@
     width: 100%;
     height: 100%;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
-    gap: 3px;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 2px;
   }
 
   .ws-cell {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+    font-size: clamp(1.05rem, 2.3vw, 1.48rem);
     font-weight: 900;
     color: #261D15;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
     transition: transform 0.1s ease, background-color 0.15s ease;
     position: relative;
@@ -702,7 +832,7 @@
   .ws-cell.start-selected {
     background: #FFE699;
     box-shadow: inset 0 0 0 3px #D98A1C;
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
 
   .ws-cell.hint-pulse {
@@ -713,13 +843,12 @@
 
   @keyframes hintGlow {
     0%, 100% { transform: scale(1); background: #FFF0B3; }
-    50% { transform: scale(1.16); background: #FFD24C; }
+    50% { transform: scale(1.18); background: #FFD24C; }
   }
 
-  /* Overlay layer for continuous pastel highlight pills */
   .ws-pill-layer {
     position: absolute;
-    inset: 14px;
+    inset: 12px;
     z-index: 1;
     pointer-events: none;
   }
@@ -738,7 +867,6 @@
     text-align: center;
   }
 
-  /* Right Panel: WORDS TO FIND */
   .ws-right-card {
     background: #FFFFFF;
     border: 4px solid #2B2118;
@@ -748,35 +876,35 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   .ws-right-header {
     text-align: center;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 900;
     letter-spacing: 1px;
     color: #261D15;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 3px solid #2B2118;
   }
 
   .ws-word-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    my-auto: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .ws-word-pill {
+    min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 9px 14px;
     border: 3px solid #2B2118;
-    border-radius: 16px;
+    border-radius: 14px;
     background: #FFFDF9;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     font-weight: 900;
     color: #261D15;
     cursor: pointer;
@@ -795,11 +923,11 @@
   .ws-word-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .ws-status-check {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 900;
   }
 
@@ -847,145 +975,6 @@
     transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* =====================================================================
-     6. GAME 5: REAL PHOTO SORTING (真實圖片分類)
-     ===================================================================== */
-  .sort-buckets {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-
-  @media (max-width: 720px) {
-    .sort-buckets {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .sort-bucket {
-    background: #FAF6EE;
-    border: 4px dashed var(--border-brown);
-    border-radius: 22px;
-    padding: 14px 12px;
-    min-height: 195px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
-    touch-action: manipulation;
-  }
-
-  .sort-bucket.drag-over {
-    background: #FFF3D1;
-    border-style: solid;
-    border-color: var(--accent-amber-dark);
-    transform: scale(1.02);
-  }
-
-  .sort-bucket.ready-target {
-    border-style: solid;
-    border-color: var(--accent-amber);
-    background: #FFF9EB;
-  }
-
-  .sort-bucket.bucket-flash {
-    background: var(--success-bg);
-    border-style: solid;
-    border-color: var(--success);
-  }
-
-  .sort-bucket-header {
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: var(--text-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .sort-bucket-tray {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-height: 105px;
-    margin-top: 10px;
-    padding: 8px;
-    background: #FFFFFF;
-    border: 2.5px solid #DFD3C0;
-    border-radius: 16px;
-  }
-
-  .sorted-thumb {
-    width: 76px;
-    height: 76px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 3px solid var(--success);
-    box-shadow: 0 3px 0 rgba(46, 139, 87, 0.35);
-    animation: popIn 0.28s ease;
-  }
-
-  .sort-pool-box {
-    background: #FAF6EE;
-    border: 3px solid var(--border-brown);
-    border-radius: 22px;
-    padding: 16px;
-  }
-
-  .sort-pool-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 14px;
-    justify-items: center;
-  }
-
-  .photo-card {
-    width: 100%;
-    max-width: 175px;
-    aspect-ratio: 1 / 1;
-    background: #FFFFFF;
-    border: 4px solid var(--border-brown);
-    border-radius: 18px;
-    padding: 6px;
-    cursor: grab;
-    box-shadow: 0 5px 0 var(--border-brown);
-    transition: transform 0.12s ease, outline 0.12s ease;
-    overflow: hidden;
-    position: relative;
-    touch-action: manipulation;
-  }
-
-  .photo-card:active {
-    cursor: grabbing;
-  }
-
-  .photo-card.selected {
-    outline: 5px solid var(--accent-amber);
-    transform: scale(1.05);
-  }
-
-  .photo-card.wrong-shake {
-    animation: shake 0.35s ease;
-    border-color: #D9534F;
-  }
-
-  .photo-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-    pointer-events: none;
-  }
-
   .feedback-banner {
     text-align: center;
     font-size: 1.3rem;
@@ -1029,6 +1018,7 @@
        MODE 1: SINGLE-FOCUS VOCABULARY REVIEW (VERTICAL STACKED LAYOUT)
        =================================================================== -->
   <main class="main-panel" id="panelLearn">
+    <!-- 3x2 Grid of Large Tactile Animal Selector Buttons -->
     <div class="animal-selector">
       <button class="animal-tab active" id="sel-rooster" type="button" onclick="selectAnimal('rooster', true)">
         <span>🐓 Rooster <span class="zh-hint">(公雞)</span></span>
@@ -1039,10 +1029,19 @@
       <button class="animal-tab" id="sel-sheep" type="button" onclick="selectAnimal('sheep', true)">
         <span>🐑 Sheep <span class="zh-hint">(羊)</span></span>
       </button>
+      <button class="animal-tab" id="sel-cow" type="button" onclick="selectAnimal('cow', true)">
+        <span>🐄 Cow <span class="zh-hint">(乳牛)</span></span>
+      </button>
+      <button class="animal-tab" id="sel-horse" type="button" onclick="selectAnimal('horse', true)">
+        <span>🐴 Horse <span class="zh-hint">(馬)</span></span>
+      </button>
+      <button class="animal-tab" id="sel-chicken" type="button" onclick="selectAnimal('chicken', true)">
+        <span>🐔 Chicken <span class="zh-hint">(小雞)</span></span>
+      </button>
     </div>
 
     <div class="learn-stack">
-      <!-- TOP SECTION: Large Vocabulary Flashcard -->
+      <!-- TOP CARD: Single Large SVG Animal Illustration + Word + Audio Actions -->
       <section class="flashcard-box" aria-label="單字大卡">
         <div class="flashcard-top-row">
           <div class="animal-svg-wrap" id="learnSvg" role="button" tabindex="0" onclick="onClickLearnSvg()"></div>
@@ -1062,10 +1061,9 @@
             💬 Sentence <span class="zh-hint">念句子</span>
           </button>
         </div>
-        <div class="tpr-box zh-hint" id="learnTpr">🙌 動作提示：雙手比頭頂雞冠 ＋ 拍雙臂！</div>
       </section>
 
-      <!-- BOTTOM SECTION: Full-Width Hollow Letter Tracing Whiteboard -->
+      <!-- BOTTOM CARD: Full-Width Hollow Letter Tracing Whiteboard -->
       <section class="trace-box" aria-label="空心字描紅白板">
         <div class="trace-title">✏️ Letter Tracing <span class="zh-hint">｜手指描紅寫寫看</span></div>
         <canvas id="traceCanvas" width="760" height="240"></canvas>
@@ -1080,11 +1078,27 @@
   </main>
 
   <!-- ===================================================================
-       MODE 2: INTERACTIVE GAMES (2x2 LOBBY & 4 GAMES)
+       MODE 2: INTERACTIVE GAMES (SETTINGS + 2x2 ILLUSTRATION GAME LOBBY)
        =================================================================== -->
   <section class="main-panel" id="panelGames" style="display:none;" aria-label="互動遊戲區">
-    <!-- 2x2 Game Lobby -->
+    <!-- Game Lobby -->
     <div id="gameLobby">
+      <!-- Game Vocabulary Settings Card -->
+      <div class="word-settings-card" id="wordSettingsCard">
+        <div class="word-settings-header">
+          <div class="word-settings-title">
+            <span>⚙️ 設定遊戲單字 <span class="zh-hint">(Select Words for Games)</span></span>
+            <span class="selected-count-badge" id="selectedCountBadge">目前已選 6 個單字</span>
+          </div>
+          <div class="preset-btn-row">
+            <button class="preset-btn" type="button" onclick="applyGameWordPreset('all')">全選 6 個</button>
+            <button class="preset-btn" type="button" onclick="applyGameWordPreset('group1')">第一組：公雞・豬・羊</button>
+            <button class="preset-btn" type="button" onclick="applyGameWordPreset('group2')">第二組：乳牛・馬・小雞</button>
+          </div>
+        </div>
+        <div class="word-checkbox-grid" id="wordCheckboxGrid"></div>
+      </div>
+
       <div class="lobby-header">🎮 Choose a Game <span class="zh-hint">｜選擇一個小遊戲</span></div>
       <div class="games-grid">
         <div class="game-card" role="button" tabindex="0" onclick="openGame(1)">
@@ -1107,18 +1121,16 @@
           <div class="game-name-en">4. Word Search</div>
           <div class="game-name-zh zh-hint">單字找找看 (Words to Find)</div>
         </div>
-        <div class="game-card" role="button" tabindex="0" onclick="openGame(5)" style="grid-column: 1 / -1;">
-          <div class="game-icon">📸</div>
-          <div class="game-name-en">5. Real Photo Sorting</div>
-          <div class="game-name-zh zh-hint">真實圖片分類（公雞 / 豬 / 羊）</div>
-        </div>
       </div>
     </div>
 
     <!-- Active Game Stage -->
     <div id="gameStage" style="display:none;">
       <div class="game-topbar">
-        <button class="toggle-btn" type="button" onclick="backToLobby()">⬅️ 返回遊戲選單</button>
+        <div class="game-topbar-left">
+          <button class="toggle-btn" type="button" onclick="backToLobby()">⬅️ 返回遊戲選單</button>
+          <button class="toggle-btn" type="button" onclick="backToLobby()">⚙️ 換單字</button>
+        </div>
         <div id="gameStageTitle" style="font-size:1.25rem; font-weight:900;"></div>
         <div class="star-badge">⭐ <span id="starCount">0</span></div>
       </div>
@@ -1130,8 +1142,10 @@
 
 <script>
 /* =====================================================================
-   1. ANIMAL DATA & HIGH-CONTRAST ORIGINAL SVG ILLUSTRATIONS
+   1. ALL 6 FARM ANIMALS DATA & HIGH-CONTRAST SVG ILLUSTRATIONS
    ===================================================================== */
+const ALL_ANIMAL_KEYS = ['rooster', 'pig', 'sheep', 'cow', 'horse', 'chicken'];
+
 const ANIMALS = {
   rooster: {
     id: 'rooster',
@@ -1140,10 +1154,9 @@ const ANIMALS = {
     label: 'Rooster',
     zh: '公雞',
     sentence: 'It is a rooster.',
-    tpr: '🙌 動作提示：雙手比頭頂雞冠 ＋ 拍雙臂！',
     food: { emoji: '🌽', name: 'Corn', zh: '玉米' },
-    pillBg: '#FFB5D8',
-    pillBorder: '#D65C97'
+    pillBg: '#FFD6A5',
+    pillBorder: '#D97724'
   },
   pig: {
     id: 'pig',
@@ -1152,10 +1165,9 @@ const ANIMALS = {
     label: 'Pig',
     zh: '豬',
     sentence: 'It is a pig.',
-    tpr: '🙌 動作提示：食指輕推鼻尖模仿豬鼻子！',
     food: { emoji: '🍎', name: 'Apple', zh: '蘋果' },
-    pillBg: '#A8F0D1',
-    pillBorder: '#2D9B6E'
+    pillBg: '#FFADAD',
+    pillBorder: '#D64550'
   },
   sheep: {
     id: 'sheep',
@@ -1164,8 +1176,40 @@ const ANIMALS = {
     label: 'Sheep',
     zh: '羊',
     sentence: 'It is a sheep.',
-    tpr: '🙌 動作提示：雙手捲曲放耳旁當可愛羊角！',
+    food: { emoji: '🍀', name: 'Clover', zh: '幸運草' },
+    pillBg: '#BDB2FF',
+    pillBorder: '#6B5CE7'
+  },
+  cow: {
+    id: 'cow',
+    emoji: '🐄',
+    word: 'COW',
+    label: 'Cow',
+    zh: '乳牛',
+    sentence: 'It is a cow.',
     food: { emoji: '🌿', name: 'Grass', zh: '青草' },
+    pillBg: '#FFB5D8',
+    pillBorder: '#D65C97'
+  },
+  horse: {
+    id: 'horse',
+    emoji: '🐴',
+    word: 'HORSE',
+    label: 'Horse',
+    zh: '馬',
+    sentence: 'It is a horse.',
+    food: { emoji: '🥕', name: 'Carrot', zh: '紅蘿蔔' },
+    pillBg: '#A8F0D1',
+    pillBorder: '#2D9B6E'
+  },
+  chicken: {
+    id: 'chicken',
+    emoji: '🐔',
+    word: 'CHICKEN',
+    label: 'Chicken',
+    zh: '小雞',
+    sentence: 'It is a chicken.',
+    food: { emoji: '🌻', name: 'Seeds', zh: '葵花籽' },
     pillBg: '#FFE885',
     pillBorder: '#C99B16'
   }
@@ -1215,31 +1259,107 @@ function getAnimalSVG(type) {
       <path d="M88 140 Q100 150 112 140" fill="none" stroke="#5C3A1E" stroke-width="4" stroke-linecap="round"/>
     </svg>`;
   }
+  if (type === 'sheep') {
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="#E8F4F8" stroke="#7C5836" stroke-width="5"/>
+      <!-- Fluffy Wool Cloud -->
+      <circle cx="72" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="100" cy="62" r="30" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="128" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="64" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="136" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="80" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <circle cx="120" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <!-- Droopy Ears -->
+      <ellipse cx="58" cy="96" rx="16" ry="9" transform="rotate(-20 58 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
+      <ellipse cx="142" cy="96" rx="16" ry="9" transform="rotate(20 142 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
+      <!-- Face -->
+      <ellipse cx="100" cy="106" rx="34" ry="38" fill="#6E4E3A" stroke="#3B2B1C" stroke-width="4"/>
+      <!-- Forehead Wool Tuft -->
+      <circle cx="88" cy="72" r="13" fill="#FFF"/>
+      <circle cx="102" cy="69" r="14" fill="#FFF"/>
+      <circle cx="114" cy="73" r="12" fill="#FFF"/>
+      <!-- Eyes & Smile -->
+      <circle cx="87" cy="102" r="5.5" fill="#FFF"/>
+      <circle cx="87" cy="102" r="3" fill="#1A110B"/>
+      <circle cx="113" cy="102" r="5.5" fill="#FFF"/>
+      <circle cx="113" cy="102" r="3" fill="#1A110B"/>
+      <path d="M90 122 Q100 131 110 122" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (type === 'cow') {
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="#E6F4EA" stroke="#7C5836" stroke-width="5"/>
+      <!-- Horns -->
+      <path d="M68 58 Q56 34 74 36 Q78 46 82 54 Z" fill="#F5DEB3" stroke="#5C3A1E" stroke-width="3.5"/>
+      <path d="M132 58 Q144 34 126 36 Q122 46 118 54 Z" fill="#F5DEB3" stroke="#5C3A1E" stroke-width="3.5"/>
+      <!-- Ears -->
+      <ellipse cx="52" cy="78" rx="18" ry="10" transform="rotate(-18 52 78)" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <ellipse cx="148" cy="78" rx="18" ry="10" transform="rotate(18 148 78)" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <!-- White Dairy Cow Head -->
+      <rect x="58" y="54" width="84" height="96" rx="40" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
+      <!-- Black Spots -->
+      <path d="M64 72 C78 66, 86 80, 74 94 C64 102, 58 88, 64 72 Z" fill="#2C2520"/>
+      <path d="M126 64 C138 68, 140 84, 128 88 C118 90, 116 74, 126 64 Z" fill="#2C2520"/>
+      <!-- Eyes -->
+      <circle cx="80" cy="92" r="6.5" fill="#2C1E12"/>
+      <circle cx="82" cy="90" r="2.2" fill="#FFF"/>
+      <circle cx="120" cy="92" r="6.5" fill="#2C1E12"/>
+      <circle cx="122" cy="90" r="2.2" fill="#FFF"/>
+      <!-- Pink Muzzle -->
+      <ellipse cx="100" cy="126" rx="34" ry="22" fill="#FFB6C1" stroke="#5C3A1E" stroke-width="4"/>
+      <ellipse cx="88" cy="124" rx="4.5" ry="6" fill="#5C3A1E"/>
+      <ellipse cx="112" cy="124" rx="4.5" ry="6" fill="#5C3A1E"/>
+      <path d="M90 137 Q100 144 110 137" fill="none" stroke="#5C3A1E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (type === 'horse') {
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="#FFF3D6" stroke="#7C5836" stroke-width="5"/>
+      <!-- Flowing Mane -->
+      <path d="M74 44 C52 52, 46 84, 54 112 C62 96, 66 76, 76 62 Z" fill="#3E2312" stroke="#2B170A" stroke-width="3"/>
+      <path d="M94 34 C104 22, 118 30, 112 48 C104 46, 96 46, 94 34 Z" fill="#3E2312" stroke="#2B170A" stroke-width="3"/>
+      <!-- Pointed Horse Ears -->
+      <polygon points="68,62 62,32 84,52" fill="#A0522D" stroke="#4A2511" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="132,62 138,32 116,52" fill="#A0522D" stroke="#4A2511" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Chestnut Brown Head -->
+      <path d="M66 64 C66 46, 134 46, 134 64 L126 134 C124 152, 76 152, 74 134 Z" fill="#B56534" stroke="#4A2511" stroke-width="4"/>
+      <!-- Cream Forehead Blaze -->
+      <path d="M94 56 L106 56 L104 106 L96 106 Z" fill="#FFF8EA"/>
+      <!-- Eyes -->
+      <circle cx="80" cy="84" r="6" fill="#2C1E12"/>
+      <circle cx="82" cy="82" r="2" fill="#FFF"/>
+      <circle cx="120" cy="84" r="6" fill="#2C1E12"/>
+      <circle cx="122" cy="82" r="2" fill="#FFF"/>
+      <!-- Soft Tan Muzzle -->
+      <ellipse cx="100" cy="130" rx="28" ry="20" fill="#E6B88A" stroke="#4A2511" stroke-width="4"/>
+      <circle cx="90" cy="126" r="4" fill="#4A2511"/>
+      <circle cx="110" cy="126" r="4" fill="#4A2511"/>
+      <path d="M90 139 Q100 146 110 139" fill="none" stroke="#4A2511" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
   return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="100" r="92" fill="#E8F4F8" stroke="#7C5836" stroke-width="5"/>
-    <!-- Fluffy Wool Cloud -->
-    <circle cx="72" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="100" cy="62" r="30" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="128" cy="72" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="64" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="136" cy="105" r="28" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="80" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <circle cx="120" cy="134" r="26" fill="#FFFFFF" stroke="#5C3A1E" stroke-width="4"/>
-    <!-- Droopy Ears -->
-    <ellipse cx="58" cy="96" rx="16" ry="9" transform="rotate(-20 58 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
-    <ellipse cx="142" cy="96" rx="16" ry="9" transform="rotate(20 142 96)" fill="#5C4033" stroke="#3B2B1C" stroke-width="3"/>
-    <!-- Face -->
-    <ellipse cx="100" cy="106" rx="34" ry="38" fill="#6E4E3A" stroke="#3B2B1C" stroke-width="4"/>
-    <!-- Wool Forelock -->
-    <circle cx="88" cy="72" r="13" fill="#FFF"/>
-    <circle cx="102" cy="69" r="14" fill="#FFF"/>
-    <circle cx="114" cy="73" r="12" fill="#FFF"/>
-    <!-- Eyes & Smile -->
-    <circle cx="87" cy="102" r="5.5" fill="#FFF"/>
-    <circle cx="87" cy="102" r="3" fill="#1A110B"/>
-    <circle cx="113" cy="102" r="5.5" fill="#FFF"/>
-    <circle cx="113" cy="102" r="3" fill="#1A110B"/>
-    <path d="M90 122 Q100 131 110 122" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="92" fill="#FFF8E2" stroke="#7C5836" stroke-width="5"/>
+    <!-- Red Comb -->
+    <path d="M84 44 C82 28, 94 28, 96 40 C100 26, 112 28, 108 42 C116 32, 124 42, 114 48 Z" fill="#E74C3C" stroke="#5C3A1E" stroke-width="3.5"/>
+    <!-- Plump Body -->
+    <ellipse cx="100" cy="116" rx="48" ry="44" fill="#FFFDF5" stroke="#5C3A1E" stroke-width="4"/>
+    <!-- Head -->
+    <circle cx="100" cy="72" r="30" fill="#FFF8DC" stroke="#5C3A1E" stroke-width="4"/>
+    <!-- Wings -->
+    <path d="M54 106 Q36 122 58 136 Q66 122 60 108 Z" fill="#F7DC6F" stroke="#5C3A1E" stroke-width="3.5"/>
+    <path d="M146 106 Q164 122 142 136 Q134 122 140 108 Z" fill="#F7DC6F" stroke="#5C3A1E" stroke-width="3.5"/>
+    <!-- Eyes & Rosy Cheeks -->
+    <circle cx="87" cy="68" r="5.5" fill="#2C1E12"/>
+    <circle cx="89" cy="66" r="1.8" fill="#FFF"/>
+    <circle cx="113" cy="68" r="5.5" fill="#2C1E12"/>
+    <circle cx="115" cy="66" r="1.8" fill="#FFF"/>
+    <circle cx="78" cy="77" r="5" fill="#FFB6C1" opacity="0.75"/>
+    <circle cx="122" cy="77" r="5" fill="#FFB6C1" opacity="0.75"/>
+    <!-- Orange Beak -->
+    <polygon points="91,76 109,76 100,90" fill="#F39C12" stroke="#5C3A1E" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Feet -->
+    <path d="M88 158 L88 176 M78 176 L96 176 M112 158 L112 176 M104 176 L122 176" stroke="#E67E22" stroke-width="5" stroke-linecap="round"/>
   </svg>`;
 }
 
@@ -1251,6 +1371,12 @@ let soundOn = true;
 let currentAnimal = 'rooster';
 let stars = 0;
 let sharedAudioCtx = null;
+let selectedGameWords = new Set(ALL_ANIMAL_KEYS);
+
+function getActiveGameKeys() {
+  const active = ALL_ANIMAL_KEYS.filter(k => selectedGameWords.has(k));
+  return active.length > 0 ? active : ['rooster'];
+}
 
 function getAudioContext() {
   if (!sharedAudioCtx) {
@@ -1325,137 +1451,235 @@ function playRealisticAnimalAudio(key) {
   const now = ctx.currentTime;
 
   if (key === 'rooster') {
-    const syllables = [
-      { start: 0.00, dur: 0.16, f0: 460, f1: 680, gain: 0.22 },
-      { start: 0.22, dur: 0.16, f0: 540, f1: 790, gain: 0.25 },
-      { start: 0.44, dur: 0.18, f0: 620, f1: 880, gain: 0.28 },
-      { start: 0.68, dur: 0.85, f0: 840, f1: 520, gain: 0.30, longTail: true }
+    const notes = [
+      { start: 0.00, dur: 0.16, f0: 420, f1: 540 },
+      { start: 0.20, dur: 0.15, f0: 520, f1: 660 },
+      { start: 0.39, dur: 0.18, f0: 640, f1: 780 },
+      { start: 0.62, dur: 0.72, f0: 880, f1: 690 }
     ];
-    syllables.forEach(s => {
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
+    notes.forEach(n => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(n.f0, now + n.start);
+      osc.frequency.linearRampToValueAtTime(n.f1, now + n.start + n.dur);
+
+      filter.type = 'bandpass';
+      filter.frequency.value = 1400;
+      filter.Q.value = 2.4;
+
+      gain.gain.setValueAtTime(0.001, now + n.start);
+      gain.gain.linearRampToValueAtTime(0.28, now + n.start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
+    });
+
+  } else if (key === 'pig') {
+    [0.0, 0.34].forEach(offset => {
+      const dur = 0.26;
+      const osc = ctx.createOscillator();
+      const mod = ctx.createOscillator();
+      const modGain = ctx.createGain();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
-      osc1.type = 'sawtooth';
-      osc2.type = 'triangle';
-      osc1.frequency.setValueAtTime(s.f0, now + s.start);
-      osc2.frequency.setValueAtTime(s.f0 * 2, now + s.start);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(135, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(220, now + offset + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(150, now + offset + dur);
 
-      if (s.longTail) {
-        osc1.frequency.linearRampToValueAtTime(920, now + s.start + 0.15);
-        osc1.frequency.exponentialRampToValueAtTime(s.f1, now + s.start + s.dur);
-        osc2.frequency.linearRampToValueAtTime(1840, now + s.start + 0.15);
-        osc2.frequency.exponentialRampToValueAtTime(s.f1 * 2, now + s.start + s.dur);
-      } else {
-        osc1.frequency.exponentialRampToValueAtTime(s.f1, now + s.start + s.dur);
-        osc2.frequency.exponentialRampToValueAtTime(s.f1 * 2, now + s.start + s.dur);
-      }
+      mod.type = 'sine';
+      mod.frequency.value = 28;
+      modGain.gain.value = 18;
+      mod.connect(modGain);
+      modGain.connect(osc.frequency);
 
       filter.type = 'bandpass';
-      filter.frequency.value = 1450;
-      filter.Q.value = 2.4;
+      filter.frequency.value = 520;
+      filter.Q.value = 2.5;
 
-      gain.gain.setValueAtTime(0.001, now + s.start);
-      gain.gain.linearRampToValueAtTime(s.gain, now + s.start + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + s.start + s.dur);
+      gain.gain.setValueAtTime(0.001, now + offset);
+      gain.gain.linearRampToValueAtTime(0.32, now + offset + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
 
-      osc1.connect(filter);
-      osc2.connect(filter);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + offset);
+      mod.start(now + offset);
+      osc.stop(now + offset + dur + 0.02);
+      mod.stop(now + offset + dur + 0.02);
+    });
+
+  } else if (key === 'sheep') {
+    const dur = 0.95;
+    const osc = ctx.createOscillator();
+    const vibrato = ctx.createOscillator();
+    const vibGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(310, now);
+    osc.frequency.linearRampToValueAtTime(340, now + 0.2);
+    osc.frequency.linearRampToValueAtTime(295, now + dur);
+
+    vibrato.type = 'sine';
+    vibrato.frequency.value = 7.2;
+    vibGain.gain.value = 16;
+    vibrato.connect(vibGain);
+    vibGain.connect(osc.frequency);
+
+    filter.type = 'bandpass';
+    filter.frequency.value = 980;
+    filter.Q.value = 2.2;
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.06);
+    gain.gain.setValueAtTime(0.25, now + 0.7);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    vibrato.start(now);
+    osc.stop(now + dur + 0.03);
+    vibrato.stop(now + dur + 0.03);
+
+  } else if (key === 'cow') {
+    const dur = 1.45;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const vibrato = ctx.createOscillator();
+    const vibGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const mainGain = ctx.createGain();
+
+    osc1.type = 'sawtooth';
+    osc2.type = 'triangle';
+
+    osc1.frequency.setValueAtTime(118, now);
+    osc1.frequency.linearRampToValueAtTime(152, now + 0.28);
+    osc1.frequency.setValueAtTime(148, now + 1.05);
+    osc1.frequency.exponentialRampToValueAtTime(112, now + dur);
+
+    osc2.frequency.setValueAtTime(236, now);
+    osc2.frequency.linearRampToValueAtTime(304, now + 0.28);
+    osc2.frequency.setValueAtTime(296, now + 1.05);
+    osc2.frequency.exponentialRampToValueAtTime(224, now + dur);
+
+    vibrato.type = 'sine';
+    vibrato.frequency.value = 5.5;
+    vibGain.gain.value = 4.5;
+    vibrato.connect(vibGain);
+    vibGain.connect(osc1.frequency);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(260, now);
+    filter.frequency.linearRampToValueAtTime(640, now + 0.32);
+    filter.frequency.setValueAtTime(590, now + 1.05);
+    filter.frequency.exponentialRampToValueAtTime(240, now + dur);
+    filter.Q.value = 3.2;
+
+    mainGain.gain.setValueAtTime(0.001, now);
+    mainGain.gain.linearRampToValueAtTime(0.32, now + 0.14);
+    mainGain.gain.setValueAtTime(0.30, now + 1.05);
+    mainGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(mainGain);
+    mainGain.connect(ctx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    vibrato.start(now);
+    osc1.stop(now + dur + 0.03);
+    osc2.stop(now + dur + 0.03);
+    vibrato.stop(now + dur + 0.03);
+
+  } else if (key === 'horse') {
+    const dur = 1.35;
+    const osc = ctx.createOscillator();
+    const vibrato = ctx.createOscillator();
+    const vibGain = ctx.createGain();
+    const bandpass = ctx.createBiquadFilter();
+    const mainGain = ctx.createGain();
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
+    osc.frequency.linearRampToValueAtTime(860, now + 0.36);
+    osc.frequency.exponentialRampToValueAtTime(340, now + dur);
+
+    vibrato.type = 'sine';
+    vibrato.frequency.setValueAtTime(11, now);
+    vibrato.frequency.linearRampToValueAtTime(19, now + 0.35);
+    vibGain.gain.setValueAtTime(12, now);
+    vibGain.gain.linearRampToValueAtTime(48, now + 0.35);
+    vibGain.gain.linearRampToValueAtTime(28, now + dur);
+
+    vibrato.connect(vibGain);
+    vibGain.connect(osc.frequency);
+
+    bandpass.type = 'bandpass';
+    bandpass.frequency.setValueAtTime(1250, now);
+    bandpass.frequency.exponentialRampToValueAtTime(820, now + dur);
+    bandpass.Q.value = 2.2;
+
+    mainGain.gain.setValueAtTime(0.001, now);
+    mainGain.gain.linearRampToValueAtTime(0.28, now + 0.08);
+    mainGain.gain.setValueAtTime(0.24, now + 0.95);
+    mainGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    osc.connect(bandpass);
+    bandpass.connect(mainGain);
+    mainGain.connect(ctx.destination);
+
+    osc.start(now);
+    vibrato.start(now);
+    osc.stop(now + dur + 0.03);
+    vibrato.stop(now + dur + 0.03);
+
+  } else {
+    const clucks = [
+      { start: 0.00, dur: 0.11, f0: 360, f1: 620, f2: 290 },
+      { start: 0.18, dur: 0.11, f0: 390, f1: 660, f2: 310 },
+      { start: 0.36, dur: 0.12, f0: 410, f1: 690, f2: 320 },
+      { start: 0.56, dur: 0.24, f0: 450, f1: 760, f2: 280 }
+    ];
+
+    clucks.forEach(c => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(c.f0, now + c.start);
+      osc.frequency.exponentialRampToValueAtTime(c.f1, now + c.start + c.dur * 0.35);
+      osc.frequency.exponentialRampToValueAtTime(c.f2, now + c.start + c.dur);
+
+      filter.type = 'bandpass';
+      filter.frequency.value = 1150;
+      filter.Q.value = 3.0;
+
+      gain.gain.setValueAtTime(0.001, now + c.start);
+      gain.gain.linearRampToValueAtTime(0.32, now + c.start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + c.start + c.dur);
+
+      osc.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
-      osc1.start(now + s.start);
-      osc2.start(now + s.start);
-      osc1.stop(now + s.start + s.dur + 0.02);
-      osc2.stop(now + s.start + s.dur + 0.02);
-    });
-  } else if (key === 'pig') {
-    const grunts = [
-      { start: 0.00, dur: 0.30, base: 145, peak: 235 },
-      { start: 0.38, dur: 0.34, base: 135, peak: 255 }
-    ];
-    grunts.forEach(g => {
-      const osc = ctx.createOscillator();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      const formant1 = ctx.createBiquadFilter();
-      const formant2 = ctx.createBiquadFilter();
-      const mainGain = ctx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(g.base, now + g.start);
-      osc.frequency.exponentialRampToValueAtTime(g.peak, now + g.start + g.dur * 0.55);
-      osc.frequency.exponentialRampToValueAtTime(115, now + g.start + g.dur);
-
-      lfo.type = 'sine';
-      lfo.frequency.value = 34;
-      lfoGain.gain.value = 24;
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
-      formant1.type = 'bandpass';
-      formant1.frequency.value = 520;
-      formant1.Q.value = 3.2;
-
-      formant2.type = 'peaking';
-      formant2.frequency.value = 1150;
-      formant2.gain.value = 10;
-
-      mainGain.gain.setValueAtTime(0.001, now + g.start);
-      mainGain.gain.linearRampToValueAtTime(0.36, now + g.start + 0.04);
-      mainGain.gain.exponentialRampToValueAtTime(0.001, now + g.start + g.dur);
-
-      osc.connect(formant1);
-      formant1.connect(formant2);
-      formant2.connect(mainGain);
-      mainGain.connect(ctx.destination);
-
-      osc.start(now + g.start);
-      lfo.start(now + g.start);
-      osc.stop(now + g.start + g.dur + 0.02);
-      lfo.stop(now + g.start + g.dur + 0.02);
-    });
-  } else {
-    const bleats = [
-      { start: 0.00, dur: 0.72, freq: 310 },
-      { start: 0.82, dur: 0.65, freq: 295 }
-    ];
-    bleats.forEach(b => {
-      const osc = ctx.createOscillator();
-      const vibrato = ctx.createOscillator();
-      const vibGain = ctx.createGain();
-      const formant = ctx.createBiquadFilter();
-      const mainGain = ctx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(b.freq * 0.92, now + b.start);
-      osc.frequency.linearRampToValueAtTime(b.freq, now + b.start + 0.1);
-      osc.frequency.linearRampToValueAtTime(b.freq * 0.88, now + b.start + b.dur);
-
-      vibrato.type = 'sine';
-      vibrato.frequency.value = 15.5;
-      vibGain.gain.value = 22;
-      vibrato.connect(vibGain);
-      vibGain.connect(osc.frequency);
-
-      formant.type = 'bandpass';
-      formant.frequency.value = 1180;
-      formant.Q.value = 2.6;
-
-      mainGain.gain.setValueAtTime(0.001, now + b.start);
-      mainGain.gain.linearRampToValueAtTime(0.28, now + b.start + 0.06);
-      mainGain.gain.setValueAtTime(0.25, now + b.start + b.dur - 0.12);
-      mainGain.gain.exponentialRampToValueAtTime(0.001, now + b.start + b.dur);
-
-      osc.connect(formant);
-      formant.connect(mainGain);
-      mainGain.connect(ctx.destination);
-
-      osc.start(now + b.start);
-      vibrato.start(now + b.start);
-      osc.stop(now + b.start + b.dur + 0.02);
-      vibrato.stop(now + b.start + b.dur + 0.02);
+      osc.start(now + c.start);
+      osc.stop(now + c.start + c.dur + 0.02);
     });
   }
 }
@@ -1473,6 +1697,7 @@ function switchMode(mode) {
   if (mode === 'learn') {
     selectAnimal(currentAnimal, false);
   } else {
+    renderWordCheckboxes();
     backToLobby();
   }
 }
@@ -1485,14 +1710,14 @@ let isTracing = false;
 
 function selectAnimal(key, autoSpeak = true) {
   currentAnimal = key;
-  ['rooster', 'pig', 'sheep'].forEach(k => {
-    document.getElementById('sel-' + k).classList.toggle('active', k === key);
+  ALL_ANIMAL_KEYS.forEach(k => {
+    const btn = document.getElementById('sel-' + k);
+    if (btn) btn.classList.toggle('active', k === key);
   });
   const data = ANIMALS[key];
   document.getElementById('learnSvg').innerHTML = getAnimalSVG(key);
   document.getElementById('learnWord').textContent = data.word;
   document.getElementById('learnZh').textContent = data.zh;
-  document.getElementById('learnTpr').textContent = data.tpr;
   clearTraceCanvas();
   if (autoSpeak) speakWord(key);
 }
@@ -1538,13 +1763,13 @@ function clearTraceCanvas() {
   ctx.lineWidth = 2.5;
   ctx.setLineDash([10, 10]);
   ctx.beginPath();
-  ctx.moveTo(28, canvas.height * 0.74);
-  ctx.lineTo(canvas.width - 28, canvas.height * 0.74);
+  ctx.moveTo(28, canvas.height * 0.5);
+  ctx.lineTo(canvas.width - 28, canvas.height * 0.5);
   ctx.stroke();
   ctx.restore();
 
   const word = ANIMALS[currentAnimal].word;
-  const fontSize = word.length > 5 ? 112 : (word.length > 3 ? 132 : 152);
+  const fontSize = word.length > 6 ? 104 : (word.length > 4 ? 128 : 152);
   ctx.save();
   ctx.font = `900 ${fontSize}px "Arial Black", "Noto Sans TC", sans-serif`;
   ctx.textAlign = 'center';
@@ -1609,12 +1834,61 @@ function clearTraceCanvas() {
 })();
 
 /* =====================================================================
-   4. MODE 2: GAME LOBBY & FOUR CLASSROOM GAMES
+   4. MODE 2: GAME WORD SETTINGS & 2x2 ILLUSTRATION GAME LOBBY
    ===================================================================== */
+function renderWordCheckboxes() {
+  const grid = document.getElementById('wordCheckboxGrid');
+  if (!grid) return;
+
+  grid.innerHTML = ALL_ANIMAL_KEYS.map(key => {
+    const info = ANIMALS[key];
+    const isChecked = selectedGameWords.has(key);
+    return `
+      <button type="button" class="word-check-pill ${isChecked ? 'checked' : ''}" onclick="toggleGameWord('${key}')">
+        <span>${info.emoji} ${info.label} <span class="zh-hint" style="font-size:0.95rem; color:var(--text-muted);">(${info.zh})</span></span>
+        <span>${isChecked ? '✅' : '⬜'}</span>
+      </button>
+    `;
+  }).join('');
+
+  const countBadge = document.getElementById('selectedCountBadge');
+  if (countBadge) {
+    countBadge.textContent = `目前已選 ${selectedGameWords.size} 個單字`;
+  }
+}
+
+function toggleGameWord(key) {
+  if (selectedGameWords.has(key)) {
+    if (selectedGameWords.size <= 1) {
+      playBeep(240, 0.16, 'triangle');
+      return;
+    }
+    selectedGameWords.delete(key);
+  } else {
+    selectedGameWords.add(key);
+    speak(ANIMALS[key].label, 0.9);
+  }
+  playBeep(480, 0.08);
+  renderWordCheckboxes();
+}
+
+function applyGameWordPreset(preset) {
+  if (preset === 'all') {
+    selectedGameWords = new Set(ALL_ANIMAL_KEYS);
+  } else if (preset === 'group1') {
+    selectedGameWords = new Set(['rooster', 'pig', 'sheep']);
+  } else if (preset === 'group2') {
+    selectedGameWords = new Set(['cow', 'horse', 'chicken']);
+  }
+  playBeep(560, 0.1);
+  renderWordCheckboxes();
+}
+
 function backToLobby() {
   document.getElementById('gameLobby').style.display = 'block';
   document.getElementById('gameStage').style.display = 'none';
   document.getElementById('gameFeedback').textContent = '';
+  renderWordCheckboxes();
 }
 
 function openGame(num) {
@@ -1625,12 +1899,20 @@ function openGame(num) {
   if (num === 2) startGame2();
   if (num === 3) startGame3();
   if (num === 4) startGame4();
-  if (num === 5) startGame5();
 }
 
-function randomAnimalKey(exclude = null) {
-  const keys = ['rooster', 'pig', 'sheep'].filter(k => k !== exclude);
-  return keys[Math.floor(Math.random() * keys.length)];
+function randomActiveAnimalKey(exclude = null) {
+  const active = getActiveGameKeys();
+  if (active.length === 1) return active[0];
+  const filtered = active.filter(k => k !== exclude);
+  return filtered[Math.floor(Math.random() * filtered.length)];
+}
+
+function buildChoicePool(targetKey, desiredCount = 3) {
+  const active = getActiveGameKeys();
+  const count = Math.min(desiredCount, active.length);
+  const others = active.filter(k => k !== targetKey).sort(() => Math.random() - 0.5);
+  return [targetKey, ...others.slice(0, count - 1)].sort(() => Math.random() - 0.5);
 }
 
 /* --- GAME 1: LISTEN & TAP --- */
@@ -1640,18 +1922,21 @@ let g1Locked = false;
 function startGame1() {
   g1Locked = false;
   document.getElementById('gameStageTitle').innerHTML = '🔊 Listen &amp; Tap <span class="zh-hint">｜聽音辨字</span>';
-  g1Target = randomAnimalKey(g1Target);
-  const keys = ['rooster', 'pig', 'sheep'].sort(() => Math.random() - 0.5);
+  g1Target = randomActiveAnimalKey(g1Target);
+  const keys = buildChoicePool(g1Target, 3);
+  const colsStyle = keys.length === 1 ? 'grid-template-columns: minmax(220px, 340px); justify-content: center;' :
+                    keys.length === 2 ? 'grid-template-columns: repeat(2, minmax(180px, 300px)); justify-content: center;' : '';
+
   document.getElementById('gameContent').innerHTML = `
     <div style="text-align:center;">
       <button class="action-pill primary" type="button" style="font-size:1.35rem; padding:16px 28px;" onclick="speak(ANIMALS['${g1Target}'].label, 0.85)">
         🔊 Listen Again <span class="zh-hint">再聽一次</span>
       </button>
     </div>
-    <div class="g1-options">
+    <div class="g1-options" style="${colsStyle}">
       ${keys.map(k => `
         <div class="g1-choice" id="g1-${k}" role="button" tabindex="0" onclick="checkGame1('${k}')">
-          <div style="width:135px; height:135px; margin:0 auto;">${getAnimalSVG(k)}</div>
+          <div style="width:145px; height:145px; margin:0 auto;">${getAnimalSVG(k)}</div>
           <div style="font-size:1.45rem; font-weight:900; margin-top:8px;">${ANIMALS[k].label}</div>
           <div class="zh-hint" style="color:var(--text-muted); font-weight:800;">${ANIMALS[k].zh}</div>
         </div>
@@ -1690,16 +1975,20 @@ let g2Locked = false;
 function startGame2() {
   g2Locked = false;
   document.getElementById('gameStageTitle').innerHTML = '🍎 Feeding Time <span class="zh-hint">｜餵食小動物</span>';
-  g2Target = randomAnimalKey(g2Target);
+  g2Target = randomActiveAnimalKey(g2Target);
   const data = ANIMALS[g2Target];
+  const foodKeys = buildChoicePool(g2Target, 3);
+  const colsStyle = foodKeys.length === 1 ? 'grid-template-columns: minmax(180px, 260px); justify-content: center;' :
+                    foodKeys.length === 2 ? 'grid-template-columns: repeat(2, 1fr); max-width: 460px;' : '';
+
   document.getElementById('gameContent').innerHTML = `
     <div class="g2-stage">
       <div class="g2-animal-box" id="g2AnimalBox">${getAnimalSVG(g2Target)}</div>
       <button class="action-pill primary" type="button" style="font-size:1.25rem; padding:14px 24px;" onclick="speak('Feed the ${data.label}!', 0.88)">
         🔊 Feed the ${data.label}! <span class="zh-hint">（餵 ${data.zh} 吃東西）</span>
       </button>
-      <div class="g2-foods">
-        ${['rooster', 'pig', 'sheep'].map(k => `
+      <div class="g2-foods" style="${colsStyle}">
+        ${foodKeys.map(k => `
           <button class="food-btn" id="food-${k}" type="button" onclick="checkGame2('${k}')">
             <div style="font-size:2.9rem;">${ANIMALS[k].food.emoji}</div>
             <div>${ANIMALS[k].food.name}</div>
@@ -1748,7 +2037,7 @@ function getPuzzlePieceSVG(type, idx) {
 
 function startGame3() {
   document.getElementById('gameStageTitle').innerHTML = '🧩 Puzzle &amp; Speak <span class="zh-hint">｜拼圖拼好自己唸英文</span>';
-  g3Target = randomAnimalKey(g3Target);
+  g3Target = randomActiveAnimalKey(g3Target);
   g3Placed = [false, false, false, false];
   g3SelectedPiece = null;
   const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
@@ -1839,7 +2128,7 @@ function onPuzzleFinished() {
   document.getElementById('puzzleCompleteArea').innerHTML = `
     <div class="speak-prompt-card">
       <div style="font-size:1.5rem; font-weight:900; color:#8A5300; margin-bottom:8px;">
-        🎤 換你唸出英文！<span class="zh-hint">（拼對了，大聲唸唸看這是什麼動物？）</span>
+        🎤 換你唸出英文！<span class="zh-hint">（拼對了，自己唸唸看！）</span>
       </div>
       <div style="font-size:2.45rem; font-weight:900; color:var(--primary-green-dark); letter-spacing:3px; margin-bottom:14px;">
         ${data.word} <span class="zh-hint" style="font-size:1.35rem; color:var(--text-muted);">(${data.zh})</span>
@@ -1857,19 +2146,17 @@ function onPuzzleFinished() {
 }
 
 /* =====================================================================
-   5. GAME 4: WORD SEARCH (WORDS TO FIND) - REFERENCE SCREENSHOT STYLE
+   5. GAME 4: WORD SEARCH (10x10 WORDS TO FIND)
    ===================================================================== */
-const WS_SIZE = 8;
-const WS_WORDS = ['ROOSTER', 'PIG', 'SHEEP'];
-const WS_KEY_MAP = { ROOSTER: 'rooster', PIG: 'pig', SHEEP: 'sheep' };
+const WS_SIZE = 10;
 
 let wsGrid = [];
-let wsPlacements = []; // { word, key, r, c, dir: 'H'|'V', found: false }
+let wsPlacements = [];
 let wsHintsUsed = 0;
 let wsIsDragging = false;
-let wsDragStart = null; // { r, c }
-let wsDragCurrent = null; // { r, c }
-let wsTapStart = null; // { r, c } for accessible two-tap selection
+let wsDragStart = null;
+let wsDragCurrent = null;
+let wsTapStart = null;
 
 function startGame4() {
   document.getElementById('gameStageTitle').innerHTML = '🔤 Word Search <span class="zh-hint">｜單字找找看</span>';
@@ -1883,18 +2170,21 @@ function generateWordSearchPuzzle() {
   wsDragCurrent = null;
   wsTapStart = null;
 
-  // Attempt randomized placement (Horizontal L->R and Vertical T->B for special ed readability)
+  const targetKeys = getActiveGameKeys();
+  const targetWordObjs = targetKeys.map(k => ({ key: k, word: ANIMALS[k].word }));
+
   let success = false;
   while (!success) {
     wsGrid = Array.from({ length: WS_SIZE }, () => Array(WS_SIZE).fill(''));
     wsPlacements = [];
-    const sortedWords = [...WS_WORDS].sort((a, b) => b.length - a.length);
+    const sortedWords = [...targetWordObjs].sort((a, b) => b.word.length - a.word.length);
     let allPlaced = true;
 
-    for (const word of sortedWords) {
+    for (const item of sortedWords) {
+      const word = item.word;
       let placed = false;
       const dirs = Math.random() < 0.5 ? ['H', 'V'] : ['V', 'H'];
-      for (let attempt = 0; attempt < 80 && !placed; attempt++) {
+      for (let attempt = 0; attempt < 150 && !placed; attempt++) {
         const dir = dirs[attempt % 2];
         const maxR = dir === 'V' ? WS_SIZE - word.length : WS_SIZE - 1;
         const maxC = dir === 'H' ? WS_SIZE - word.length : WS_SIZE - 1;
@@ -1919,7 +2209,7 @@ function generateWordSearchPuzzle() {
           }
           wsPlacements.push({
             word,
-            key: WS_KEY_MAP[word],
+            key: item.key,
             r,
             c,
             dir,
@@ -1936,7 +2226,6 @@ function generateWordSearchPuzzle() {
     success = allPlaced;
   }
 
-  // Fill remaining cells with clean uppercase letters
   const fillerAlphabet = 'ABCDEFGHIKLMNOPRSTUWY';
   for (let r = 0; r < WS_SIZE; r++) {
     for (let c = 0; c < WS_SIZE; c++) {
@@ -1946,8 +2235,7 @@ function generateWordSearchPuzzle() {
     }
   }
 
-  // Keep consistent display order ROOSTER, PIG, SHEEP in the right panel
-  wsPlacements.sort((a, b) => WS_WORDS.indexOf(a.word) - WS_WORDS.indexOf(b.word));
+  wsPlacements.sort((a, b) => ALL_ANIMAL_KEYS.indexOf(a.key) - ALL_ANIMAL_KEYS.indexOf(b.key));
 
   renderWordSearchUI();
   document.getElementById('gameFeedback').innerHTML = '';
@@ -1955,6 +2243,7 @@ function generateWordSearchPuzzle() {
 
 function renderWordSearchUI() {
   const foundCount = wsPlacements.filter(p => p.found).length;
+  const totalCount = wsPlacements.length;
 
   let cellsHtml = '';
   for (let r = 0; r < WS_SIZE; r++) {
@@ -1970,9 +2259,9 @@ function renderWordSearchUI() {
     return `
       <div class="ws-word-pill ${p.found ? 'found' : ''}" style="${bgStyle}" onclick="speak('${info.label}', 0.85)">
         <div class="ws-word-left">
-          <span style="font-size:1.5rem;">${info.emoji}</span>
+          <span style="font-size:1.45rem;">${info.emoji}</span>
           <span>${p.word}</span>
-          <span class="zh-hint" style="font-size:1rem; color:var(--text-muted);">(${info.zh})</span>
+          <span class="zh-hint" style="font-size:0.98rem; color:var(--text-muted);">(${info.zh})</span>
         </div>
         <span class="ws-status-check">${p.found ? '✅' : '🔊'}</span>
       </div>
@@ -1981,7 +2270,7 @@ function renderWordSearchUI() {
 
   document.getElementById('gameContent').innerHTML = `
     <div class="ws-layout">
-      <!-- Left: Rounded Letter Grid -->
+      <!-- Left: 10x10 Rounded Letter Grid -->
       <div class="ws-left-col">
         <div class="ws-grid-card" id="wsGridCard">
           <div class="ws-pill-layer" id="wsPillLayer"></div>
@@ -1996,23 +2285,23 @@ function renderWordSearchUI() {
       <div class="ws-right-card">
         <div>
           <div class="ws-right-header">WORDS TO FIND <span class="zh-hint" style="font-size:0.95rem;">｜找出單字</span></div>
-          <div class="ws-word-list" style="margin-top:14px;">
+          <div class="ws-word-list" style="margin-top:12px;">
             ${wordsHtml}
           </div>
         </div>
 
         <div class="ws-controls-row">
           <button class="toggle-btn" type="button" onclick="useWordSearchHint()">💡 提示 (Hint)</button>
-          <button class="toggle-btn" type="button" onclick="generateWordSearchPuzzle()">🔄 換一張字謎</button>
+          <button class="toggle-btn" type="button" onclick="generateWordSearchPuzzle()">🔄 換一盤</button>
         </div>
 
         <div class="ws-footer-stats">
           <div class="ws-stats-text">
-            <span>Found: ${foundCount}/${WS_WORDS.length}</span>
+            <span>Found: ${foundCount}/${totalCount}</span>
             <span>Hints: ${wsHintsUsed}</span>
           </div>
           <div class="ws-progress-track">
-            <div class="ws-progress-fill" style="width:${(foundCount / WS_WORDS.length) * 100}%;"></div>
+            <div class="ws-progress-fill" style="width:${(foundCount / totalCount) * 100}%;"></div>
           </div>
         </div>
       </div>
@@ -2028,7 +2317,6 @@ function getStraightLineCells(start, end) {
   const dr = end.r - start.r;
   const dc = end.c - start.c;
 
-  // Snap to horizontal or vertical straight line for forgiving touch dragging
   if (Math.abs(dr) >= Math.abs(dc)) {
     const step = dr === 0 ? 0 : (dr > 0 ? 1 : -1);
     const len = Math.abs(dr) + 1;
@@ -2070,7 +2358,7 @@ function drawWordSearchPills() {
       if (c > maxC) maxC = c;
     });
 
-    const pad = 4;
+    const pad = 3;
     const pill = document.createElement('div');
     pill.className = 'ws-pill';
     pill.style.left = (minC * cellW + pad) + 'px';
@@ -2084,7 +2372,6 @@ function drawWordSearchPills() {
     layer.appendChild(pill);
   }
 
-  // Draw all already-found words as colored rounded pastel bars
   wsPlacements.forEach(p => {
     if (!p.found) return;
     const cells = [];
@@ -2098,7 +2385,6 @@ function drawWordSearchPills() {
     appendPill(cells, info.pillBg, info.pillBorder);
   });
 
-  // Draw active drag preview highlight bar
   if (wsIsDragging && wsDragStart && wsDragCurrent) {
     const previewCells = getStraightLineCells(wsDragStart, wsDragCurrent);
     appendPill(previewCells, 'rgba(186, 225, 255, 0.78)', '#4A90E2');
@@ -2143,7 +2429,6 @@ function bindWordSearchEvents() {
     if (!wsIsDragging) return;
     wsIsDragging = false;
 
-    // Single cell tap -> support accessible two-tap (tap first letter, then tap last letter)
     if (wsDragStart && wsDragCurrent && wsDragStart.r === wsDragCurrent.r && wsDragStart.c === wsDragCurrent.c) {
       if (!wsTapStart) {
         wsTapStart = { ...wsDragStart };
@@ -2220,7 +2505,7 @@ function evaluateWordSelection(cells) {
     if (allDone) {
       addStar(2);
       document.getElementById('gameFeedback').innerHTML =
-        `🎉 Awesome! 你把 <b>ROOSTER</b>、<b>PIG</b>、<b>SHEEP</b> 全部都找到了！`;
+        `🎉 Awesome! 你把所有選定的單字全部都找到了！`;
     } else {
       document.getElementById('gameFeedback').innerHTML =
         `✨ 找到 <b>${info.word}</b>（${info.zh}）了！繼續找下一個單字！`;
@@ -2249,280 +2534,15 @@ function useWordSearchHint() {
     `💡 提示：找找看發亮的 <b>${unfound.word[0]}</b>，它是 <b>${info.word}</b>（${info.zh}）的第一個字母！`;
 }
 
-/* =====================================================================
-   6. GAME 5: REAL PHOTO SORTING (真實圖片分類 - 每個單字 3 張真實照片)
-   ===================================================================== */
-const REAL_ANIMAL_PHOTOS = [
-  // Rooster (3 distinct real photographic images)
-  {
-    id: 'r1',
-    type: 'rooster',
-    alt: 'Real Rooster 1',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Brown_Leghorn_rooster_in_Australia.jpg/480px-Brown_Leghorn_rooster_in_Australia.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 'r2',
-    type: 'rooster',
-    alt: 'Real Rooster 2',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/480px-Male_and_female_chicken_sitting_together.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 'r3',
-    type: 'rooster',
-    alt: 'Real Rooster 3',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Red_Junglefowl_%28Gallus_gallus%29_-_Khao_Yai.jpg/480px-Red_Junglefowl_%28Gallus_gallus%29_-_Khao_Yai.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=480&q=80'
-  },
-  // Pig (3 distinct real photographic images)
-  {
-    id: 'p1',
-    type: 'pig',
-    alt: 'Real Pig 1',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/480px-Pig_farm_Vampula_9.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 'p2',
-    type: 'pig',
-    alt: 'Real Pig 2',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Domestic_pig_in_mud.jpg/480px-Domestic_pig_in_mud.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1604848698030-c434ba08ece1?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 'p3',
-    type: 'pig',
-    alt: 'Real Pig 3',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Berkshire_pig.jpg/480px-Berkshire_pig.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1593179357196-ea11a2e7c119?auto=format&fit=crop&w=480&q=80'
-  },
-  // Sheep (3 distinct real photographic images)
-  {
-    id: 's1',
-    type: 'sheep',
-    alt: 'Real Sheep 1',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/480px-Flock_of_sheep.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 's2',
-    type: 'sheep',
-    alt: 'Real Sheep 2',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sheep_in_gray.jpg/480px-Sheep_in_gray.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=480&q=80'
-  },
-  {
-    id: 's3',
-    type: 'sheep',
-    alt: 'Real Sheep 3',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Suffolk_sheep_01.jpg/480px-Suffolk_sheep_01.jpg',
-    fallbackUrl: 'https://images.unsplash.com/photo-1533415648777-407b626eb0fa?auto=format&fit=crop&w=480&q=80'
-  }
-];
-
-function createOfflinePhotoDataURI(type, variantIdx) {
-  const palettes = {
-    rooster: ['#D97724', '#B93829', '#C88A1E'],
-    pig: ['#F29CAB', '#E88396', '#D97B8D'],
-    sheep: ['#EAE6DF', '#DCD6CC', '#F3F0EA']
-  };
-  const bgSky = ['#A8D5E5', '#B9E2B2', '#F4DFB6'][variantIdx % 3];
-  const coat = palettes[type][variantIdx % 3];
-  const label = type.toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-    <rect width="240" height="155" fill="${bgSky}"/>
-    <rect y="155" width="240" height="85" fill="#7FB069"/>
-    <circle cx="120" cy="125" r="64" fill="${coat}" stroke="#4A3520" stroke-width="5"/>
-    <text x="120" y="136" font-family="sans-serif" font-size="24" font-weight="900" fill="#2B1E12" text-anchor="middle">${label}</text>
-  </svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
-function handleRealPhotoError(imgEl, type, idx, fallbackUrl) {
-  if (!imgEl.dataset.triedFallback && fallbackUrl) {
-    imgEl.dataset.triedFallback = '1';
-    imgEl.src = fallbackUrl;
-  } else {
-    imgEl.onerror = null;
-    imgEl.src = createOfflinePhotoDataURI(type, idx);
-  }
-}
-
-let g5Deck = [];
-let g5SortedByBucket = { rooster: [], pig: [], sheep: [] };
-let g5SelectedPhotoId = null;
-
-function startGame5() {
-  document.getElementById('gameStageTitle').innerHTML = '📸 Real Photo Sorting <span class="zh-hint">｜真實圖片分類</span>';
-  g5SortedByBucket = { rooster: [], pig: [], sheep: [] };
-  g5SelectedPhotoId = null;
-  // Shuffle all 9 real photos (3 Rooster, 3 Pig, 3 Sheep)
-  g5Deck = REAL_ANIMAL_PHOTOS.map((p, idx) => ({ ...p, idx, sorted: false }))
-    .sort(() => Math.random() - 0.5);
-  renderGame5();
-  document.getElementById('gameFeedback').innerHTML =
-    '📸 Put each real photo into the right group! <span class="zh-hint">（拖曳圖片，或先點照片再點上方的動物分類框！）</span>';
-}
-
-function renderGame5() {
-  const remaining = g5Deck.filter(p => !p.sorted);
-  const bucketKeys = ['rooster', 'pig', 'sheep'];
-
-  const bucketsHtml = bucketKeys.map(key => {
-    const info = ANIMALS[key];
-    const items = g5SortedByBucket[key];
-    const readyCls = g5SelectedPhotoId ? 'ready-target' : '';
-    return `
-      <div class="sort-bucket ${readyCls}" id="bucket-${key}"
-           ondragover="onBucketDragOver(event, '${key}')"
-           ondragleave="onBucketDragLeave('${key}')"
-           ondrop="onBucketDrop(event, '${key}')"
-           onclick="onBucketClick('${key}')">
-        <div class="sort-bucket-header">
-          <span style="font-size:1.75rem;">${info.emoji}</span>
-          <span>${info.word}</span>
-          <span class="zh-hint" style="font-size:1rem; color:var(--text-muted);">(${info.zh})</span>
-          <button class="toggle-btn" type="button" style="padding:4px 9px; font-size:0.9rem; margin-left:4px;"
-                  onclick="event.stopPropagation(); speak('${info.label}', 0.85)">🔊</button>
-        </div>
-        <div class="sort-bucket-tray">
-          ${items.length === 0
-            ? `<span style="color:#9E8D78; font-weight:800; font-size:0.95rem;">⬇️ 放這裡 (${items.length}/3)</span>`
-            : items.map(item => `
-                <img class="sorted-thumb" src="${item.url}" alt="${item.alt}"
-                     onerror="handleRealPhotoError(this, '${item.type}', ${item.idx}, '${item.fallbackUrl}')" />
-              `).join('')
-          }
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  const cardsHtml = remaining.map(item => {
-    const isSel = g5SelectedPhotoId === item.id;
-    return `
-      <div class="photo-card ${isSel ? 'selected' : ''}" id="pcard-${item.id}" draggable="true"
-           ondragstart="onPhotoDragStart(event, '${item.id}')"
-           onclick="onPhotoCardClick('${item.id}')">
-        <img src="${item.url}" alt="${item.alt}"
-             onerror="handleRealPhotoError(this, '${item.type}', ${item.idx}, '${item.fallbackUrl}')" />
-      </div>
-    `;
-  }).join('');
-
-  document.getElementById('gameContent').innerHTML = `
-    <div class="sort-buckets">
-      ${bucketsHtml}
-    </div>
-    <div class="sort-pool-box">
-      ${remaining.length > 0
-        ? `<div class="sort-pool-grid">${cardsHtml}</div>`
-        : `<div style="text-align:center; padding:18px;">
-             <div style="font-size:1.6rem; font-weight:900; color:var(--primary-green-dark); margin-bottom:12px;">
-               🎉 太棒了！9 張真實動物照片全部都分類正確囉！
-             </div>
-             <button class="action-pill primary" type="button" style="max-width:260px; font-size:1.2rem;" onclick="startGame5()">
-               🔄 再玩一次分類
-             </button>
-           </div>`
-      }
-    </div>
-  `;
-}
-
-function onPhotoDragStart(e, photoId) {
-  e.dataTransfer.setData('text/plain', photoId);
-  g5SelectedPhotoId = photoId;
-}
-
-function onPhotoCardClick(photoId) {
-  g5SelectedPhotoId = (g5SelectedPhotoId === photoId) ? null : photoId;
-  playBeep(460, 0.08);
-  renderGame5();
-}
-
-function onBucketDragOver(e, bucketKey) {
-  e.preventDefault();
-  const el = document.getElementById('bucket-' + bucketKey);
-  if (el) el.classList.add('drag-over');
-}
-
-function onBucketDragLeave(bucketKey) {
-  const el = document.getElementById('bucket-' + bucketKey);
-  if (el) el.classList.remove('drag-over');
-}
-
-function onBucketDrop(e, bucketKey) {
-  e.preventDefault();
-  onBucketDragLeave(bucketKey);
-  const photoId = e.dataTransfer.getData('text/plain') || g5SelectedPhotoId;
-  if (photoId) {
-    evaluatePhotoSort(photoId, bucketKey);
-  }
-}
-
-function onBucketClick(bucketKey) {
-  if (!g5SelectedPhotoId) {
-    speak(ANIMALS[bucketKey].label, 0.85);
-    return;
-  }
-  evaluatePhotoSort(g5SelectedPhotoId, bucketKey);
-}
-
-function evaluatePhotoSort(photoId, bucketKey) {
-  const item = g5Deck.find(p => p.id === photoId && !p.sorted);
-  if (!item) return;
-
-  if (item.type === bucketKey) {
-    item.sorted = true;
-    g5SortedByBucket[bucketKey].push(item);
-    g5SelectedPhotoId = null;
-    playSuccessChime();
-    addStar(1);
-    const info = ANIMALS[bucketKey];
-    speak(info.label + '!', 0.9);
-    renderGame5();
-
-    const bucketEl = document.getElementById('bucket-' + bucketKey);
-    if (bucketEl) {
-      bucketEl.classList.add('bucket-flash');
-      setTimeout(() => bucketEl.classList.remove('bucket-flash'), 450);
-    }
-
-    const leftCount = g5Deck.filter(p => !p.sorted).length;
-    if (leftCount === 0) {
-      addStar(2);
-      document.getElementById('gameFeedback').innerHTML =
-        '🏆 Awesome! 所有的 <b>Rooster</b>、<b>Pig</b>、<b>Sheep</b> 真實照片都分類完成了！';
-    } else {
-      document.getElementById('gameFeedback').innerHTML =
-        `✅ 正確！這是 <b>${info.word}</b>（${info.zh}），還剩下 <b>${leftCount}</b> 張照片！`;
-    }
-  } else {
-    playBeep(240, 0.16, 'triangle');
-    const cardEl = document.getElementById('pcard-' + photoId);
-    if (cardEl) {
-      cardEl.classList.remove('wrong-shake');
-      void cardEl.offsetWidth;
-      cardEl.classList.add('wrong-shake');
-    }
-    const targetInfo = ANIMALS[bucketKey];
-    speak('Not ' + targetInfo.label + '. Try again!', 0.88);
-    document.getElementById('gameFeedback').innerHTML =
-      `💪 這張不是 <b>${targetInfo.word}</b>（${targetInfo.zh}）喔，仔細看看牠的特徵再放放看！`;
-  }
-}
-
-// Re-align Word Search highlight pills smoothly on window resize
 window.addEventListener('resize', () => {
   if (document.getElementById('wsPillLayer')) {
     drawWordSearchPills();
   }
 });
 
-// Initialize default animal on page load
+// Initialize default animal and word checkboxes on page load
 selectAnimal('rooster', false);
+renderWordCheckboxes();
 </script>
 </body>
 </html>
